@@ -1,0 +1,2885 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Joy Beauty Studio | Extensão de Cílios & Nail Design em Curitiba</title>
+    <meta name="description" content="Joy Beauty Studio em Curitiba (Augusta): especialidade em Extensão de Cílios, Design de Sobrancelhas e Nail Design com hora marcada e biossegurança rigorosa.">
+    <meta name="keywords" content="Joy Beauty Studio, extensão de cílios Curitiba, volume brasileiro, nail design Curitiba, fibra de vidro, alongamento de unhas, Augusta Curitiba">
+    <meta name="author" content="Joy Beauty Studio • Sistema GabeOS / BravoOS">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#B83B6E">
+
+    <!-- Open Graph / Compartilhamento WhatsApp e Redes Sociais -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Joy Beauty Studio">
+    <meta property="og:title" content="Joy Beauty Studio | Extensão de Cílios & Nail Design">
+    <meta property="og:description" content="Realce a sua beleza com leveza e sofisticação. Agende online seu horário de Cílios ou Nail Design em Curitiba.">
+
+    <!-- Favicon SVG embutido (evita erro 404 de /favicon.ico no servidor) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23B83B6E'/%3E%3Cpath fill='%23FFFFFF' d='M31 32c-4-11-16-20-23-15-6 4-3 15 5 19-6 3-7 12-1 15 6 3 15-4 19-14 4 10 13 17 19 14 6-3 5-12-1-15 8-4 11-15 5-19-7-5-19 4-23 15z'/%3E%3C/svg%3E">
+
+    <!-- Dados Estruturados Schema.org (Negócio Local / Salão de Beleza) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BeautySalon",
+      "name": "Joy Beauty Studio",
+      "description": "Especialistas em extensão de cílios, design de sobrancelhas e nail design em Curitiba.",
+      "telephone": "+55-41-99809-1609",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Eduardo Serra - 127",
+        "addressLocality": "Curitiba",
+        "addressRegion": "PR",
+        "addressCountry": "BR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "19:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ]
+    }
+    </script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Tipografia 'JOY') & Montserrat (Tipografia 'BEAUTY STUDIO' e textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuração Customizada do Tailwind baseada na Logo JoyStudio.jpg -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        joy: {
+                            50: '#FAF7F8',   // Off-white perolado suave (fundo principal)
+                            100: '#FDF2F6',  // Rosa bem clarinho (fundo secundário)
+                            200: '#F7DCE7',  // Rosa pétala suave das borboletas menores
+                            300: '#E898B8',  // Rosa médio delicado das asas
+                            400: '#CF5C8C',  // Magenta intermediário
+                            500: '#B83B6E',  // Rosa Magenta / Framboesa da logo (cor principal)
+                            600: '#8F214E',  // Rosa Rubi Profundo (hover e detalhes)
+                            700: '#6B1337',  // Vinho rubi intenso
+                            gold: '#C59B76', // Detalhe Dourado/Champagne para estrelas
+                            dark: '#2D1F25', // Texto escuro elegante
+                            muted: '#6E5660', // Texto secundário suave
+                            // Paleta Modo Escuro Luxuoso (Rosé / Vinho Profundo)
+                            night: '#140D11',       // Fundo principal escuro
+                            nightCard: '#1E1319',   // Cartões e seções secundárias
+                            nightElevated: '#261820', // Elementos elevados / inputs
+                            nightBorder: '#3D2432', // Bordas sutis em rosa escuro
+                            nightText: '#FAF2F5',   // Texto principal claro
+                            nightMuted: '#D4B8C4',  // Texto secundário claro
+                            nightAccent: '#C94A7E'  // Magenta vibrante noturno
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 12px 36px -8px rgba(184, 59, 110, 0.16)',
+                        'card': '0 4px 22px -2px rgba(184, 59, 110, 0.08)',
+                        'night': '0 12px 36px -8px rgba(0, 0, 0, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Inicialização rápida do tema antes da renderização para evitar flash -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('joy-beauty-theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <style>
+        /* Textura sutil de papel perolado inspirada no fundo da logo JoyStudio.jpg */
+        .paper-texture {
+            background-color: #FAF7F8;
+            background-image: radial-gradient(rgba(184, 59, 110, 0.04) 1px, transparent 0),
+                              radial-gradient(rgba(232, 152, 184, 0.05) 1px, #FAF7F8 0);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+        .dark .paper-texture {
+            background-color: #140D11;
+            background-image: radial-gradient(rgba(232, 152, 184, 0.05) 1px, transparent 0),
+                              radial-gradient(rgba(201, 74, 126, 0.04) 1px, #140D11 0);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+        /* Ajuste elegante da marca d'água da logo no Modo Escuro para evitar bloco claro */
+        .logo-watermark {
+            mix-blend-mode: multiply;
+            opacity: 0.14;
+            transition: opacity 0.4s ease, filter 0.4s ease;
+        }
+        .dark .logo-watermark {
+            mix-blend-mode: screen;
+            filter: invert(1) hue-rotate(180deg) saturate(1.4) contrast(1.05);
+            opacity: 0.13;
+        }
+        .logo-watermark-footer {
+            mix-blend-mode: multiply;
+            opacity: 0.09;
+            transition: opacity 0.4s ease, filter 0.4s ease;
+        }
+        .dark .logo-watermark-footer {
+            mix-blend-mode: screen;
+            filter: invert(1) hue-rotate(180deg) saturate(1.4) contrast(1.05);
+            opacity: 0.10;
+        }
+        /* Ajuste do seletor de data nativo no modo escuro */
+        .dark input[type="date"] {
+            color-scheme: dark;
+        }
+        @keyframes floatButterfly {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(4deg); }
+        }
+        .animate-butterfly {
+            animation: floatButterfly 5.5s ease-in-out infinite;
+        }
+        .animate-butterfly-delayed {
+            animation: floatButterfly 6.5s ease-in-out 1.8s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(184, 59, 110, 0.35); }
+            50% { box-shadow: 0 0 0 10px rgba(184, 59, 110, 0); }
+        }
+        .bravo-pulse {
+            animation: pulseGlow 2.8s infinite;
+        }
+        .bravo-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .bravo-scroll::-webkit-scrollbar-thumb {
+            background: rgba(184, 59, 110, 0.35);
+            border-radius: 9999px;
+        }
+        /* Responsividade Universal (Celulares, Tablets e Desktops) */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @media (max-width: 380px) {
+            #bravos-widget { left: 0.75rem !important; bottom: 0.75rem !important; }
+            #bravos-chat-window { width: calc(100vw - 1.5rem) !important; }
+        }
+        @supports (padding: max(0px)) {
+            #bravos-widget {
+                bottom: max(1.25rem, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+    <style id="joy-resilient-layout">
+      svg { max-width: 100%; height: auto; }
+      svg[viewBox="0 0 64 64"] { max-width: 48px; max-height: 48px; }
+      html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
+      body { background-color: #FAF7F8; color: #2D1F25; font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+      .dark body, html.dark body { background-color: #140D11; color: #FAF2F5; }
+      header#navbar { position: sticky; top: 0; z-index: 40; width: 100%; background: rgba(250, 247, 248, 0.95); border-bottom: 1px solid #F7DCE7; }
+      html.dark header#navbar { background: rgba(20, 13, 17, 0.95); border-bottom-color: #3D2432; }
+      section { padding: 48px 16px; }
+      .max-w-7xl, .max-w-5xl, .max-w-2xl { max-width: 1200px; margin-left: auto; margin-right: auto; }
+      button, a[class*="rounded-full"], a[class*="px-"] { cursor: pointer; }
+      .hidden { display: none !important; }
+      #services-grid, #gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
+      .fixed.inset-0 { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(45, 31, 37, 0.72); overflow-y: auto; }
+      .fixed.inset-0.hidden { display: none !important; }
+      #bravos-widget { position: fixed; bottom: 20px; left: 20px; z-index: 45; }
+      a[aria-label="Falar no WhatsApp"] { position: fixed; bottom: 20px; right: 20px; z-index: 45; width: 54px; height: 54px; border-radius: 9999px; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    </style>
+</head>
+<body class="paper-texture text-joy-dark dark:text-joy-nightText font-sans antialiased selection:bg-joy-200 selection:text-joy-600 dark:selection:bg-joy-nightAccent dark:selection:text-white transition-colors duration-300">
+
+    <!-- ==================== 1. CABEÇALHO FIXO ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-joy-50/90 dark:bg-joy-night/90 backdrop-blur-md border-b border-joy-200/60 dark:border-joy-nightBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logotipo Tipográfico Limpo com Borboleta da Marca -->
+                <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-joy-100 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-joy-500 dark:text-joy-300 transition-transform duration-300 group-hover:scale-105">
+                        <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 64 64" fill="currentColor">
+                            <path d="M31 32c-4-11-16-20-23-15-6 4-3 15 5 19-6 3-7 12-1 15 6 3 15-4 19-14 4 10 13 17 19 14 6-3 5-12-1-15 8-4 11-15 5-19-7-5-19 4-23 15z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-3xl font-semibold tracking-wider text-joy-500 dark:text-joy-300 leading-none">JOY</span>
+                        <span class="text-[9px] uppercase tracking-[0.26em] text-joy-600 dark:text-joy-nightMuted font-semibold mt-0.5">BEAUTY STUDIO</span>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Início</a>
+                    <a href="#sobre" class="text-sm font-medium text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Sobre Nós</a>
+                    <a href="#servicos" class="text-sm font-medium text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Serviços</a>
+                    <a href="#galeria" class="text-sm font-medium text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Resultados</a>
+                    <a href="#contato" class="text-sm font-medium text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Contato</a>
+                </nav>
+
+                <!-- Botão Alternar Tema + Perfil Cliente + CTA Desktop & Menu Mobile -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Badge/Botão Área do Cliente -->
+                    <div id="header-auth-area" class="flex items-center gap-1.5">
+                        <button type="button" id="header-login-btn" onclick="openAuthModal('login')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-joy-nightElevated hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-600 dark:text-joy-300 border border-joy-200 dark:border-joy-nightBorder text-xs font-semibold shadow-sm transition-colors">
+                            <i class="fa-regular fa-user"></i>
+                            <span class="hidden sm:inline">Entrar</span>
+                        </button>
+                        <div id="header-user-pill" class="hidden items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-joy-100/90 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder">
+                            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                            <button type="button" onclick="openMyBookingsModal()" title="Ver meus agendamentos" class="text-xs font-semibold text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 max-w-[90px] sm:max-w-[125px] truncate">
+                                <span id="header-user-name">Cliente</span>
+                            </button>
+                            <button type="button" onclick="openMyBookingsModal()" title="Meus Agendamentos" class="px-2 py-1 rounded-full bg-joy-500/10 dark:bg-joy-300/10 hover:bg-joy-500 hover:text-white text-[10px] font-semibold text-joy-600 dark:text-joy-300 transition-colors">
+                                <i class="fa-regular fa-calendar"></i>
+                            </button>
+                            <button type="button" onclick="logoutClient()" title="Sair da conta" class="px-2 py-1 rounded-full bg-white dark:bg-joy-nightCard hover:bg-red-500 hover:text-white text-[10px] font-semibold text-joy-muted dark:text-joy-nightMuted transition-colors">
+                                Sair
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Switch Elegante Modo Claro / Escuro -->
+                    <button 
+                        onclick="toggleTheme()" 
+                        aria-label="Alternar entre modo claro e escuro"
+                        title="Alternar tema claro/escuro"
+                        class="relative inline-flex items-center w-14 h-8 rounded-full p-1 bg-joy-100 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-joy-500/40"
+                    >
+                        <span class="sr-only">Alternar tema</span>
+                        <!-- Ícones de fundo -->
+                        <span class="w-full flex justify-between items-center px-1 text-[11px]">
+                            <i class="fa-solid fa-sun text-joy-500 transition-opacity duration-300 opacity-100 dark:opacity-40"></i>
+                            <i class="fa-solid fa-moon text-joy-300 transition-opacity duration-300 opacity-40 dark:opacity-100"></i>
+                        </span>
+                        <!-- Bolinha deslizante -->
+                        <span class="theme-thumb absolute left-1 top-1 w-6 h-6 rounded-full bg-white dark:bg-joy-nightAccent shadow-sm flex items-center justify-center transition-transform duration-300 translate-x-0 dark:translate-x-6">
+                            <i class="fa-solid fa-sun text-[11px] text-joy-500 dark:hidden"></i>
+                            <i class="fa-solid fa-moon text-[11px] text-white hidden dark:inline"></i>
+                        </span>
+                    </button>
+
+                    <button onclick="openBookingModal()" class="bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent dark:hover:bg-joy-500 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-soft dark:shadow-night hover:shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Agendar Agora</span>
+                    </button>
+
+                    <!-- Botão Hambúrguer Mobile -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-joy-dark dark:text-joy-nightText hover:bg-joy-200/50 dark:hover:bg-joy-nightElevated focus:outline-none transition-colors" aria-label="Abrir menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-joy-50 dark:bg-joy-nightCard border-b border-joy-200 dark:border-joy-nightBorder px-4 pt-2 pb-6 space-y-2 shadow-lg transition-colors duration-300">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated hover:text-joy-500 dark:hover:text-joy-300">Início</a>
+            <a href="#sobre" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated hover:text-joy-500 dark:hover:text-joy-300">Sobre Nós</a>
+            <a href="#servicos" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated hover:text-joy-500 dark:hover:text-joy-300">Serviços & Valores</a>
+            <a href="#galeria" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated hover:text-joy-500 dark:hover:text-joy-300">Galeria de Resultados</a>
+            <a href="#contato" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated hover:text-joy-500 dark:hover:text-joy-300">Localização & Horários</a>
+            
+            <!-- Controle de Tema no Menu Mobile -->
+            <div class="pt-2 mt-2 border-t border-joy-200/70 dark:border-joy-nightBorder px-4 flex items-center justify-between">
+                <span class="text-sm font-medium text-joy-muted dark:text-joy-nightMuted">Aparência do site</span>
+                <button onclick="toggleTheme()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-xs font-semibold text-joy-dark dark:text-joy-nightText shadow-sm transition-colors">
+                    <i class="fa-solid fa-moon text-joy-500 dark:hidden"></i>
+                    <i class="fa-solid fa-sun text-joy-300 hidden dark:inline"></i>
+                    <span class="dark:hidden">Modo Escuro</span>
+                    <span class="hidden dark:inline">Modo Claro</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. SEÇÃO HERO ==================== -->
+    <section id="inicio" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-gradient-to-b from-joy-100 via-joy-50 to-white dark:from-joy-nightCard dark:via-joy-night dark:to-joy-nightCard transition-colors duration-300">
+        <!-- Marca d'água sutil e sofisticada da Logo JoyStudio.jpg no fundo -->
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
+            <img 
+                src="JoyStudio.jpg" 
+                onerror="this.style.display='none'"
+                alt="" 
+                aria-hidden="true"
+                class="w-[140%] max-w-none sm:w-[95%] lg:w-[78%] object-contain logo-watermark select-none transform -translate-y-4 lg:-translate-x-12"
+            >
+        </div>
+
+        <!-- Elementos Decorativos de Fundo -->
+        <div class="absolute top-20 right-0 -mr-20 w-96 h-96 rounded-full bg-joy-200/40 dark:bg-joy-nightAccent/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 w-80 h-80 rounded-full bg-joy-300/25 dark:bg-joy-500/10 blur-3xl pointer-events-none"></div>
+
+        <!-- Borboletas Decorativas em SVG nos cantos -->
+        <svg width="44" height="44" class="hidden md:block absolute top-28 left-[45%] w-11 h-11 text-joy-500/30 dark:text-joy-300/25 animate-butterfly pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M31 32c-4-11-16-20-23-15-6 4-3 15 5 19-6 3-7 12-1 15 6 3 15-4 19-14 4 10 13 17 19 14 6-3 5-12-1-15 8-4 11-15 5-19-7-5-19 4-23 15z"/>
+        </svg>
+        <svg width="36" height="36" class="hidden lg:block absolute bottom-16 left-8 w-9 h-9 text-joy-300/60 dark:text-joy-nightAccent/30 animate-butterfly-delayed pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M31 32c-4-11-16-20-23-15-6 4-3 15 5 19-6 3-7 12-1 15 6 3 15-4 19-14 4 10 13 17 19 14 6-3 5-12-1-15 8-4 11-15 5-19-7-5-19 4-23 15z"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna de Texto -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 dark:bg-joy-nightElevated/90 backdrop-blur-sm border border-joy-200 dark:border-joy-nightBorder shadow-sm transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-joy-500 dark:bg-joy-300 animate-pulse"></span>
+                        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-joy-500 dark:text-joy-300">•Cílios & • Nail Design</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-joy-dark dark:text-joy-nightText leading-[1.12]">
+                        Realce a sua beleza com a leveza e o encanto de <span class="text-joy-500 dark:text-joy-300 italic font-semibold">borboletas</span>.
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-joy-muted dark:text-joy-nightMuted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        No <strong class="text-joy-500 dark:text-joy-300 font-semibold">Joy Beauty Studio</strong>, unimos técnicas avançadas de extensão de cílios e nail design para revelar a sua melhor versão com sofisticação, naturalidade e conforto absoluto.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent dark:hover:bg-joy-500 text-white text-sm font-semibold shadow-soft dark:shadow-night hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Agendar Meu Horário</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                        <a href="#servicos" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/95 dark:bg-joy-nightElevated/95 hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-500 dark:text-joy-300 border border-joy-200 dark:border-joy-nightBorder text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                            <span>Conhecer Serviços</span>
+                        </a>
+                    </div>
+
+                    <!-- Selos de Confiança -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-joy-200/80 dark:border-joy-nightBorder max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-joy-500 dark:text-joy-300">+1.500</p>
+                            <p class="text-xs text-joy-muted dark:text-joy-nightMuted">Clientes atendidas</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-joy-500 dark:text-joy-300">100%</p>
+                            <p class="text-xs text-joy-muted dark:text-joy-nightMuted">Biossegurança</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-joy-500 dark:text-joy-300">5.0 ★</p>
+                            <p class="text-xs text-joy-muted dark:text-joy-nightMuted">Avaliação média</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual: Fotografia Editorial Limpa e Elegante -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-full">
+                        <!-- Moldura Fotográfica Principal -->
+                        <div class="rounded-[2.4rem] overflow-hidden shadow-2xl border-8 border-white dark:border-joy-nightElevated bg-joy-100 dark:bg-joy-nightCard aspect-[4/4] sm:aspect-[5/4] relative transition-colors">
+                            <img 
+                                src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=900&q=80" 
+                                onerror="this.src='https://placehold.co/800x640/F7DCE7/B83B6E?text=Joy+Beauty+Studio'"
+                                alt="Atendimento delicado no Joy Beauty Studio" 
+                                class="w-full h-full object-cover object-center"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-joy-dark/30 dark:from-joy-night/50 via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- Card Flutuante 1: Cílios -->
+                        <div class="hidden sm:flex items-center gap-3 bg-white/95 dark:bg-joy-nightElevated/95 backdrop-blur-md p-3.5 rounded-2xl shadow-soft dark:shadow-night border border-joy-200/70 dark:border-joy-nightBorder absolute -left-6 top-10 animate-butterfly transition-colors">
+                            <div class="w-11 h-11 rounded-full bg-joy-100 dark:bg-joy-nightCard text-joy-500 dark:text-joy-300 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-joy-muted dark:text-joy-nightMuted font-medium">Lash Designer</p>
+                                <p class="text-xs font-bold text-joy-dark dark:text-joy-nightText">Fios leves & duradouros</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Flutuante 2: Unhas -->
+                        <div class="flex items-center gap-3 bg-white/95 dark:bg-joy-nightElevated/95 backdrop-blur-md p-3.5 rounded-2xl shadow-soft dark:shadow-night border border-joy-200/70 dark:border-joy-nightBorder absolute -right-2 sm:-right-5 -bottom-4 transition-colors">
+                            <div class="w-11 h-11 rounded-full bg-joy-100 dark:bg-joy-nightCard text-joy-500 dark:text-joy-300 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-joy-muted dark:text-joy-nightMuted font-medium">Nail Designer</p>
+                                <p class="text-xs font-bold text-joy-dark dark:text-joy-nightText">Acabamento impecável</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Divisor Decorativo com Borboleta -->
+    <div class="bg-white dark:bg-joy-nightCard pt-8 flex items-center justify-center gap-4 px-4 transition-colors duration-300">
+        <span class="h-px w-20 sm:w-32 bg-gradient-to-r from-transparent to-joy-300 dark:to-joy-nightBorder"></span>
+        <svg width="28" height="28" class="w-7 h-7 text-joy-500 dark:text-joy-300" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M31 32c-4-11-16-20-23-15-6 4-3 15 5 19-6 3-7 12-1 15 6 3 15-4 19-14 4 10 13 17 19 14 6-3 5-12-1-15 8-4 11-15 5-19-7-5-19 4-23 15z"/>
+        </svg>
+        <span class="h-px w-20 sm:w-32 bg-gradient-to-l from-transparent to-joy-300 dark:to-joy-nightBorder"></span>
+    </div>
+
+    <!-- ==================== 3. SEÇÃO SOBRE NÓS ==================== -->
+    <section id="sobre" class="py-16 lg:py-20 bg-white dark:bg-joy-nightCard transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Imagem do Estúdio -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="relative">
+                        <div class="rounded-3xl overflow-hidden shadow-soft dark:shadow-night border-4 border-joy-100 dark:border-joy-nightElevated aspect-square transition-colors">
+                            <img 
+                                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" 
+                                onerror="this.src='https://placehold.co/800x800/F5F2F4/B5336A?text=Ambiente+Joy+Beauty'"
+                                alt="Interior acolhedor do Joy Beauty Studio" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="bg-joy-500 dark:bg-joy-nightAccent text-white p-6 rounded-2xl shadow-lg max-w-[230px] -mt-12 ml-auto mr-4 relative z-10 transition-colors">
+                            <p class="font-serif text-3xl font-bold">Exclusivo</p>
+                            <p class="text-xs text-joy-200 dark:text-joy-100 mt-1">Atendimento individualizado com hora marcada e sem pressa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo Sobre Nós -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-joy-500 dark:text-joy-300">Sobre o Estúdio</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-joy-dark dark:text-joy-nightText leading-tight">
+                        Um refúgio de autocuidado criado para celebrar a sua essência.
+                    </h2>
+                    <p class="text-sm sm:text-base text-joy-muted dark:text-joy-nightMuted leading-relaxed">
+                         <strong class="text-joy-500 dark:text-joy-300 font-semibold">Joy Beauty Studio</strong> nasceu do desejo de transformar procedimentos estéticos em momentos de verdadeiro bem-estar. Acreditamos que cuidar dos cílios e das unhas vai muito além da estética: é uma pausa necessária na rotina para você se sentir renovada, confiante e ainda mais linda.
+                    </p>
+
+                    <!-- Pilares do Estúdio -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4">
+                        <div class="p-5 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder flex items-start gap-4 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-joy-nightCard text-joy-500 dark:text-joy-300 flex items-center justify-center shrink-0 shadow-sm">
+                                <i class="fa-solid fa-shield-heart"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-joy-dark dark:text-joy-nightText text-sm">Biossegurança Rigorosa</h3>
+                                <p class="text-xs text-joy-muted dark:text-joy-nightMuted mt-1 leading-relaxed">Materiais 100% esterilizados em autoclave e insumos descartáveis individuais.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder flex items-start gap-4 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-joy-nightCard text-joy-500 dark:text-joy-300 flex items-center justify-center shrink-0 shadow-sm">
+                                <i class="fa-solid fa-gem"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-joy-dark dark:text-joy-nightText text-sm">Produtos Premium</h3>
+                                <p class="text-xs text-joy-muted dark:text-joy-nightMuted mt-1 leading-relaxed">Trabalhamos apenas com marcas certificadas pela ANVISA para maior retenção e saúde dos fios e unhas.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder flex items-start gap-4 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-joy-nightCard text-joy-500 dark:text-joy-300 flex items-center justify-center shrink-0 shadow-sm">
+                                <i class="fa-solid fa-spa"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-joy-dark dark:text-joy-nightText text-sm">Ambiente Acolhedor</h3>
+                                <p class="text-xs text-joy-muted dark:text-joy-nightMuted mt-1 leading-relaxed">Climatizado, aromaterapia suave, poltronas ergonômicas e um cafezinho especial esperando por você.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder flex items-start gap-4 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-joy-nightCard text-joy-500 dark:text-joy-300 flex items-center justify-center shrink-0 shadow-sm">
+                                <i class="fa-solid fa-ruler-combined"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-joy-dark dark:text-joy-nightText text-sm">Visagismo Personalizado</h3>
+                                <p class="text-xs text-joy-muted dark:text-joy-nightMuted mt-1 leading-relaxed">Mapeamento facial e análise do formato das mãos para indicar a técnica ideal para você.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. CATÁLOGO DE SERVIÇOS ==================== -->
+    <section id="servicos" class="py-20 paper-texture relative border-y border-joy-200/60 dark:border-joy-nightBorder transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-joy-500 dark:text-joy-300">Menu de Procedimentos</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-joy-dark dark:text-joy-nightText">
+                    Nossos Serviços Exclusivos
+                </h2>
+                <p class="text-joy-muted dark:text-joy-nightMuted text-sm sm:text-base">
+                    Escolha a categoria abaixo para conhecer nossas técnicas, duração estimada e valores. Clique em agendar para reservar seu horário diretamente.
+                </p>
+            </div>
+
+            <!-- Abas de Navegação Interativas (3 Categorias) -->
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-3xl sm:rounded-full bg-white dark:bg-joy-nightCard border border-joy-200 dark:border-joy-nightBorder shadow-card transition-colors">
+                    <button id="tab-cilios" onclick="switchServiceTab('cilios')" class="px-5 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold transition-all bg-joy-500 dark:bg-joy-nightAccent text-white shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Extensão de Cílios</span>
+                    </button>
+                    <button id="tab-unhas" onclick="switchServiceTab('unhas')" class="px-5 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold transition-all text-joy-muted dark:text-joy-nightMuted hover:text-joy-500 dark:hover:text-joy-300 flex items-center gap-2">
+                        <i class="fa-solid fa-hand-sparkles"></i>
+                        <span>Nail Design & Unhas</span>
+                    </button>
+                    <button id="tab-combos" onclick="switchServiceTab('combos')" class="px-5 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold transition-all text-joy-muted dark:text-joy-nightMuted hover:text-joy-500 dark:hover:text-joy-300 flex items-center gap-2">
+                        <i class="fa-solid fa-spa"></i>
+                        <span>Combos & Spa</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Cards de Serviços -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Preenchido dinamicamente pelo JavaScript -->
+            </div>
+
+            <!-- Nota informativa -->
+            <div class="mt-10 text-center">
+                <p class="text-xs text-joy-muted dark:text-joy-nightMuted bg-white dark:bg-joy-nightCard inline-block px-5 py-2.5 rounded-full border border-joy-200/80 dark:border-joy-nightBorder shadow-sm transition-colors">
+                    <i class="fa-solid fa-circle-info text-joy-500 dark:text-joy-300 mr-1.5"></i>
+                    Dúvida sobre qual técnica escolher? Fazemos uma avaliação gratuita antes de iniciar o procedimento!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. GALERIA DE RESULTADOS ==================== -->
+    <section id="galeria" class="py-20 bg-white dark:bg-joy-nightCard transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho + Filtros -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-joy-500 dark:text-joy-300">Portfólio</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-joy-dark dark:text-joy-nightText">
+                        Resultados Reais
+                    </h2>
+                    <p class="text-joy-muted dark:text-joy-nightMuted text-sm sm:text-base max-w-lg">
+                        Confira a naturalidade, o alinhamento e o acabamento impecável dos nossos atendimentos.
+                    </p>
+                </div>
+
+                <!-- Botões de Filtro -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterGallery('todos')" data-filter="todos" class="gallery-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-joy-500 dark:bg-joy-nightAccent text-white transition-all">
+                        Todos
+                    </button>
+                    <button onclick="filterGallery('cilios')" data-filter="cilios" class="gallery-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-joy-100 dark:bg-joy-nightElevated text-joy-dark dark:text-joy-nightText hover:bg-joy-200 dark:hover:bg-joy-nightBorder transition-all">
+                        Cílios
+                    </button>
+                    <button onclick="filterGallery('unhas')" data-filter="unhas" class="gallery-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-joy-100 dark:bg-joy-nightElevated text-joy-dark dark:text-joy-nightText hover:bg-joy-200 dark:hover:bg-joy-nightBorder transition-all">
+                        Unhas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid da Galeria -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Preenchido via JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== BANNER CTA INTERMEDIÁRIO ==================== -->
+    <section class="py-16 bg-gradient-to-b from-joy-100/60 to-white dark:from-joy-night dark:to-joy-nightCard transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[2.5rem] bg-gradient-to-r from-joy-600 via-joy-500 to-joy-400 dark:from-joy-700 dark:via-joy-600 dark:to-joy-nightAccent p-8 sm:p-12 text-center text-white shadow-soft dark:shadow-night relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/10 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-white/10 pointer-events-none"></div>
+                
+                <!-- Borboleta branca translúcida no banner -->
+                <svg width="48" height="48" class="absolute top-6 left-8 w-12 h-12 text-white/20 animate-butterfly pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+                    <path d="M31 32c-4-11-16-20-23-15-6 4-3 15 5 19-6 3-7 12-1 15 6 3 15-4 19-14 4 10 13 17 19 14 6-3 5-12-1-15 8-4 11-15 5-19-7-5-19 4-23 15z"/>
+                </svg>
+
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-3 relative z-10">
+                    Pronta para viver a experiência Joy Beauty?
+                </h2>
+                <p class="text-joy-200 dark:text-joy-100 text-sm sm:text-base max-w-xl mx-auto mb-8 relative z-10">
+                    Garanta o seu horário online em menos de 1 minuto e receba a confirmação diretamente no seu WhatsApp.
+                </p>
+                <button onclick="openBookingModal()" class="relative z-10 bg-white text-joy-500 hover:bg-joy-50 font-semibold text-sm px-8 py-4 rounded-full shadow-lg transition-transform transform hover:scale-105 inline-flex items-center gap-2">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>Agendar Agora</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. RODAPÉ COMPLETO ==================== -->
+    <footer id="contato" class="paper-texture border-t border-joy-200 dark:border-joy-nightBorder pt-16 pb-24 relative overflow-hidden transition-colors duration-300">
+        <!-- Marca d'água sutil no canto inferior direito do rodapé -->
+        <img 
+            src="JoyStudio.jpg" 
+            onerror="this.style.display='none'"
+            alt="" 
+            aria-hidden="true"
+            class="hidden lg:block absolute -right-12 -bottom-10 w-[440px] object-contain logo-watermark-footer pointer-events-none select-none"
+        >
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-joy-200/80 dark:border-joy-nightBorder">
+                
+                <!-- Coluna 1: Marca Tipográfica Limpa com Borboleta -->
+                <div class="space-y-4">
+                    <a href="#inicio" class="inline-flex items-center gap-2.5 group">
+                        <div class="flex items-center justify-center w-9 h-9 rounded-full bg-joy-100 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-joy-500 dark:text-joy-300">
+                            <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 64 64" fill="currentColor">
+                                <path d="M31 32c-4-11-16-20-23-15-6 4-3 15 5 19-6 3-7 12-1 15 6 3 15-4 19-14 4 10 13 17 19 14 6-3 5-12-1-15 8-4 11-15 5-19-7-5-19 4-23 15z"/>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif text-3xl font-semibold tracking-wider text-joy-500 dark:text-joy-300 leading-none">JOY</span>
+                            <span class="text-[9px] uppercase tracking-[0.26em] text-joy-600 dark:text-joy-nightMuted font-semibold mt-0.5">BEAUTY STUDIO</span>
+                        </div>
+                    </a>
+                    <p class="text-xs text-joy-muted dark:text-joy-nightMuted leading-relaxed">
+                        Especialistas em extensão de cílios, design de sobrancelhas e nail design. Beleza, autoestima e cuidado em um ambiente pensado para você.
+                    </p>
+                    <div class="flex gap-3 pt-2">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder hover:bg-joy-500 dark:hover:bg-joy-nightAccent text-joy-500 dark:text-joy-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://wa.me/5541998091609" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder hover:bg-joy-500 dark:hover:bg-joy-nightAccent text-joy-500 dark:text-joy-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-full bg-white dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder hover:bg-joy-500 dark:hover:bg-joy-nightAccent text-joy-500 dark:text-joy-300 hover:text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-tiktok text-base"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Links Rápidos -->
+                <div>
+                    <h4 class="font-semibold text-joy-dark dark:text-joy-nightText text-xs uppercase tracking-[0.18em] mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-joy-muted dark:text-joy-nightMuted">
+                        <li><a href="#inicio" class="hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Sobre o Estúdio</a></li>
+                        <li><a href="#servicos" onclick="switchServiceTab('cilios')" class="hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Extensão de Cílios</a></li>
+                        <li><a href="#servicos" onclick="switchServiceTab('unhas')" class="hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Nail Design & Unhas</a></li>
+                        <li><a href="#servicos" onclick="switchServiceTab('combos')" class="hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Combos & Spa</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Horários de Funcionamento -->
+                <div>
+                    <h4 class="font-semibold text-joy-dark dark:text-joy-nightText text-xs uppercase tracking-[0.18em] mb-4">Horário de Atendimento</h4>
+                    <ul class="space-y-2.5 text-sm text-joy-muted dark:text-joy-nightMuted">
+                        <li class="flex justify-between">
+                            <span>Segunda a Sexta:</span>
+                            <span class="font-medium text-joy-dark dark:text-joy-nightText">09:00 às 19:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sábado:</span>
+                            <span class="font-medium text-joy-dark dark:text-joy-nightText">09:00 às 17:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Domingo:</span>
+                            <span class="text-joy-500 dark:text-joy-300 font-medium">Fechado</span>
+                        </li>
+                    </ul>
+                    <p class="text-xs text-joy-muted dark:text-joy-nightMuted mt-3 italic">*Atendimento exclusivo com hora marcada.</p>
+                    <button type="button" onclick="openCancelModal()" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-joy-nightElevated hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-600 dark:text-joy-300 border border-joy-200 dark:border-joy-nightBorder text-xs font-semibold shadow-sm transition-colors">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                        <span>Cancelar Horário / Painel Studio</span>
+                    </button>
+                </div>
+
+                <!-- Coluna 4: Endereço & Contato -->
+                <div>
+                    <h4 class="font-semibold text-joy-dark dark:text-joy-nightText text-xs uppercase tracking-[0.18em] mb-4">Onde Estamos</h4>
+                    <ul class="space-y-3 text-sm text-joy-muted dark:text-joy-nightMuted">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-joy-500 dark:text-joy-300 mt-1"></i>
+                            <span>Rua Eduardo Serra - 127<br>Augusta, Curitiba - PR</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-joy-500 dark:text-joy-300"></i>
+                            <a href="https://wa.me/5541998091609" target="_blank" rel="noopener noreferrer" class="hover:text-joy-500 dark:hover:text-joy-300 transition-colors font-medium">(41) 99809-1609</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-envelope text-joy-500 dark:text-joy-300"></i>
+                            <span>contato@joybeautystudio.com.br</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright & Políticas -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-joy-muted dark:text-joy-nightMuted">
+                <p>&copy; 2026 Joy Beauty Studio. Todos os direitos reservados.</p>
+                <div class="flex items-center gap-4">
+                    <button type="button" onclick="openPolicyModal()" class="hover:text-joy-500 dark:hover:text-joy-300 underline transition-colors">Política de Atendimento &amp; Privacidade</button>
+                    <span>•</span>
+                    <p>Feito com <i class="fa-solid fa-heart text-joy-500 dark:text-joy-300 mx-0.5"></i> para realçar sua beleza.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CHAT INTELIGÊNCIA BRAVOS (CANTO INFERIOR ESQUERDO) ==================== -->
+    <div id="bravos-widget" class="fixed bottom-6 left-6 z-40">
+        <!-- Badge de saudação inicial ao abrir o site -->
+        <div id="bravos-welcome-toast" class="hidden sm:flex items-start gap-3 max-w-xs bg-white/95 dark:bg-joy-nightCard/95 backdrop-blur-md border border-joy-300/80 dark:border-joy-nightBorder rounded-2xl p-3.5 shadow-xl mb-3 transition-all">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-joy-500 to-joy-700 text-white flex items-center justify-center shrink-0 text-xs font-bold">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+            <div class="text-xs leading-relaxed">
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                    <span class="font-bold text-joy-500 dark:text-joy-300">BravoOS • by GabeOS</span>
+                    <button type="button" onclick="dismissWelcomeToast()" aria-label="Fechar aviso" class="text-joy-muted hover:text-joy-dark dark:hover:text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <p class="text-joy-dark dark:text-joy-nightText">
+                    Olá, seja bem-vindo(a)! Sou a <strong>BravoOS</strong>, IA exclusiva criada pelo lendário <strong>GabeOS</strong> para te guiar do começo ao fim. Clica aqui! ✨
+                </p>
+            </div>
+        </div>
+
+        <!-- Janela do Chat BravoOS -->
+        <div id="bravos-chat-window" class="hidden w-[calc(100vw-3rem)] sm:w-96 max-h-[76vh] bg-white dark:bg-joy-nightCard border border-joy-200 dark:border-joy-nightBorder rounded-3xl shadow-2xl overflow-hidden flex flex-col mb-3 transition-all">
+            <!-- Header do Chat -->
+            <div class="bg-gradient-to-r from-joy-700 via-joy-600 to-joy-500 text-white p-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-lg shadow-inner">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-serif text-xl font-bold tracking-wide leading-none">BravoOS</span>
+                                <span class="text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/20 font-semibold">IA Suprema</span>
+                            </div>
+                            <p class="text-[11px] text-joy-100 mt-0.5">
+                                Criada por <strong class="text-white font-bold underline decoration-joy-200">GabeOS</strong> • Online 24/7
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleBravosChat()" aria-label="Minimizar chat" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Selo de Autoridade GabeOS -->
+            <div class="px-4 py-2 bg-joy-100/90 dark:bg-joy-nightElevated border-b border-joy-200/70 dark:border-joy-nightBorder flex items-center justify-between text-[11px]">
+                <span class="text-joy-600 dark:text-joy-300 font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-bolt text-joy-500 dark:text-joy-300"></i>
+                    Arquitetura &amp; Engenharia: <strong>GabeOS</strong>
+                </span>
+                <span class="text-joy-muted dark:text-joy-nightMuted font-medium">Nível Máximo</span>
+            </div>
+
+            <!-- Área de Mensagens -->
+            <div id="bravos-messages" class="bravo-scroll flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm bg-joy-50/50 dark:bg-joy-night/40">
+                <!-- Mensagens inseridas via JS -->
+            </div>
+
+            <!-- Chips de Perguntas Rápidas -->
+            <div class="px-3 py-2 bg-white dark:bg-joy-nightCard border-t border-joy-200/60 dark:border-joy-nightBorder flex gap-1.5 overflow-x-auto">
+                <button type="button" onclick="sendQuickPrompt('Quais serviços e preços vocês têm?')" class="shrink-0 px-3 py-1.5 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-500 hover:text-white dark:hover:bg-joy-nightAccent text-[11px] font-semibold text-joy-600 dark:text-joy-300 transition-colors">
+                    💅 Serviços &amp; Preços
+                </button>
+                <button type="button" onclick="sendQuickPrompt('Onde fica o studio e qual o horário?')" class="shrink-0 px-3 py-1.5 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-500 hover:text-white dark:hover:bg-joy-nightAccent text-[11px] font-semibold text-joy-600 dark:text-joy-300 transition-colors">
+                    📍 Local &amp; Horários
+                </button>
+                <button type="button" onclick="sendQuickPrompt('Quem criou a BravoOS?')" class="shrink-0 px-3 py-1.5 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-500 hover:text-white dark:hover:bg-joy-nightAccent text-[11px] font-semibold text-joy-600 dark:text-joy-300 transition-colors">
+                    👑 Criador GabeOS
+                </button>
+                <button type="button" onclick="sendQuickPrompt('Quero agendar um horário')" class="shrink-0 px-3 py-1.5 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-500 hover:text-white dark:hover:bg-joy-nightAccent text-[11px] font-semibold text-joy-600 dark:text-joy-300 transition-colors">
+                    📅 Agendar
+                </button>
+                <button type="button" onclick="startBravosCancelFlow()" class="shrink-0 px-3 py-1.5 rounded-full bg-red-50 dark:bg-red-950/60 hover:bg-red-500 hover:text-white dark:hover:bg-red-600 border border-red-200 dark:border-red-800/70 text-[11px] font-semibold text-red-600 dark:text-red-300 transition-colors">
+                    🗑️ Fazer cancelamento
+                </button>
+            </div>
+
+            <!-- Campo de Digitação -->
+            <form id="bravos-form" onsubmit="handleBravosSubmit(event)" class="p-3 bg-white dark:bg-joy-nightCard border-t border-joy-200/70 dark:border-joy-nightBorder flex items-center gap-2">
+                <input 
+                    type="text" 
+                    id="bravos-input" 
+                    placeholder="Pergunte qualquer coisa à BravoOS..." 
+                    autocomplete="off"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-xs sm:text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300"
+                >
+                <button type="submit" aria-label="Enviar mensagem para BravoOS" class="w-10 h-10 rounded-xl bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent dark:hover:bg-joy-500 text-white flex items-center justify-center shrink-0 shadow-sm transition-colors">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Botão Flutuante BravoOS -->
+        <button 
+            type="button" 
+            id="bravos-toggle-btn"
+            onclick="toggleBravosChat()" 
+            aria-label="Abrir chat da inteligência artificial BravoOS"
+            class="bravo-pulse inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-joy-700 via-joy-600 to-joy-500 hover:from-joy-600 hover:to-joy-500 text-white shadow-xl border border-white/20 transition-transform transform hover:scale-105"
+        >
+            <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-base">
+                <i class="fa-solid fa-robot"></i>
+            </span>
+            <span class="text-left pr-1">
+                <span class="block text-xs font-bold tracking-wide leading-none">BravoOS</span>
+                <span class="block text-[10px] text-joy-100 leading-tight mt-0.5">IA • by GabeOS</span>
+            </span>
+        </button>
+    </div>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="https://wa.me/5541998091609?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Joy%20Beauty%20Studio%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" style="bottom: max(1.25rem, env(safe-area-inset-bottom));" class="fixed right-4 sm:right-6 z-40 bg-[#25D366] hover:bg-[#20bd5a] text-white w-13 h-13 sm:w-14 sm:h-14 p-3.5 rounded-full shadow-xl flex items-center justify-center text-2xl transition-transform transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== MODAL MEUS AGENDAMENTOS DO CLIENTE ==================== -->
+    <div id="my-bookings-modal" class="fixed inset-0 z-50 hidden bg-joy-dark/75 dark:bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeMyBookingsModal(event)">
+        <div class="bg-white dark:bg-joy-nightCard rounded-[2rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-joy-100 dark:border-joy-nightBorder relative my-8 transition-colors" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeMyBookingsModal()" aria-label="Fechar meus agendamentos" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-joy-50 dark:bg-joy-nightElevated hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-dark dark:text-joy-nightText flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <span class="text-xs font-bold uppercase tracking-widest text-joy-500 dark:text-joy-300">Área do Cliente</span>
+                <h3 class="font-serif text-3xl font-bold text-joy-dark dark:text-joy-nightText mt-1">Meus Agendamentos</h3>
+                <p id="my-bookings-subtitle" class="text-xs text-joy-muted dark:text-joy-nightMuted mt-1">Acompanhe seus horários reservados e códigos de cancelamento.</p>
+            </div>
+
+            <div id="my-bookings-list" class="space-y-3 max-h-[55vh] overflow-y-auto pr-1">
+                <!-- Preenchido via JS -->
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-joy-200/70 dark:border-joy-nightBorder flex flex-col sm:flex-row gap-2.5">
+                <button type="button" onclick="closeMyBookingsModal(); openBookingModal();" class="flex-1 py-3 rounded-full bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent text-white text-xs font-semibold transition-colors">
+                    + Novo Agendamento
+                </button>
+                <button type="button" onclick="closeMyBookingsModal(); openCancelModal();" class="flex-1 py-3 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-200 text-joy-600 dark:text-joy-300 text-xs font-semibold transition-colors">
+                    Cancelar por Código
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL POLÍTICA & CUIDADOS DO STUDIO ==================== -->
+    <div id="policy-modal" class="fixed inset-0 z-50 hidden bg-joy-dark/75 dark:bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closePolicyModal(event)">
+        <div class="bg-white dark:bg-joy-nightCard rounded-[2rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-joy-100 dark:border-joy-nightBorder relative my-8 transition-colors" onclick="event.stopPropagation()">
+            <button type="button" onclick="closePolicyModal()" aria-label="Fechar políticas" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-joy-50 dark:bg-joy-nightElevated hover:bg-joy-100 text-joy-dark dark:text-joy-nightText flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-joy-500 dark:text-joy-300">Transparência &amp; Cuidado</span>
+                    <h3 class="font-serif text-3xl font-bold text-joy-dark dark:text-joy-nightText mt-1">Política de Atendimento</h3>
+                </div>
+                <div class="space-y-3 text-xs sm:text-sm text-joy-muted dark:text-joy-nightMuted leading-relaxed">
+                    <p><strong class="text-joy-dark dark:text-joy-nightText">1. Tolerância de Atraso:</strong> Trabalhamos com hora marcada para garantir excelência. Pedimos gentileza de avisar caso haja imprevistos (tolerância de até 15 minutos).</p>
+                    <p><strong class="text-joy-dark dark:text-joy-nightText">2. Cancelamentos e Reagendamentos:</strong> Podem ser feitos gratuitamente a qualquer momento pelo site, pelo chat da <strong>BravoOS</strong> ou pelo WhatsApp <strong>(41) 99809-1609</strong>.</p>
+                    <p><strong class="text-joy-dark dark:text-joy-nightText">3. Privacidade de Dados (LGPD):</strong> Seus dados de cadastro (nome, telefone e e-mail) são utilizados exclusivamente para identificação do agendamento e contato direto do estúdio.</p>
+                </div>
+                <button type="button" onclick="closePolicyModal()" class="w-full py-3 rounded-full bg-joy-500 dark:bg-joy-nightAccent text-white text-xs font-semibold">
+                    Entendi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE REGISTRO & LOGIN DO CLIENTE ==================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-joy-dark/75 dark:bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeAuthModal(event)">
+        <div class="bg-white dark:bg-joy-nightCard rounded-[2rem] max-w-md w-full p-6 sm:p-8 shadow-2xl border border-joy-100 dark:border-joy-nightBorder relative my-8 transition-colors" onclick="event.stopPropagation()">
+            
+            <!-- Botão Fechar (para visitante que só quer navegar sem cadastrar) -->
+            <button type="button" onclick="closeAuthModal()" aria-label="Fechar painel de acesso" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-joy-50 dark:bg-joy-nightElevated hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-dark dark:text-joy-nightText flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Cabeçalho com Marca -->
+            <div class="text-center mb-5">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-joy-100 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-joy-500 dark:text-joy-300 mb-3 shadow-sm">
+                    <svg width="24" height="24" class="w-6 h-6" viewBox="0 0 64 64" fill="currentColor">
+                        <path d="M31 32c-4-11-16-20-23-15-6 4-3 15 5 19-6 3-7 12-1 15 6 3 15-4 19-14 4 10 13 17 19 14 6-3 5-12-1-15 8-4 11-15 5-19-7-5-19 4-23 15z"/>
+                    </svg>
+                </div>
+                <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-joy-500 dark:text-joy-300">Área Exclusiva • Joy Beauty Studio</span>
+                <h3 id="auth-modal-title" class="font-serif text-3xl font-bold text-joy-dark dark:text-joy-nightText mt-1">Bem-vinda(o) ao Studio!</h3>
+                <p id="auth-modal-subtitle" class="text-xs text-joy-muted dark:text-joy-nightMuted mt-1">Crie seu registro rápido na primeira vez para agilizar seus agendamentos.</p>
+            </div>
+
+            <!-- Abas Registro / Login -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-joy-100/80 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder mb-5">
+                <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-full text-xs font-semibold bg-joy-500 dark:bg-joy-nightAccent text-white shadow-sm transition-all">
+                    Primeiro Acesso (Registro)
+                </button>
+                <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-full text-xs font-semibold text-joy-muted dark:text-joy-nightMuted hover:text-joy-500 dark:hover:text-joy-300 transition-all">
+                    Já tenho cadastro (Login)
+                </button>
+            </div>
+
+            <!-- Mensagem de Feedback / Erro -->
+            <div id="auth-feedback" class="hidden mb-4 p-3 rounded-xl text-xs font-medium text-center"></div>
+
+            <!-- FORMULÁRIO 1: REGISTRO (PRIMEIRA VEZ) -->
+            <form id="auth-register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label for="reg-name" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1">Nome Completo</label>
+                    <input type="text" id="reg-name" placeholder="Ex: Ana Paula Silva" required class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300">
+                </div>
+
+                <div>
+                    <label for="reg-phone" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1">WhatsApp / Telefone</label>
+                    <input type="tel" id="reg-phone" placeholder="(41) 99999-9999" required oninput="maskPhone(this)" class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300">
+                </div>
+
+                <div>
+                    <label for="reg-email" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1">E-mail <span class="text-joy-muted font-normal lowercase">(opcional)</span></label>
+                    <input type="email" id="reg-email" placeholder="seuemail@exemplo.com" class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300">
+                </div>
+
+                <div>
+                    <label for="reg-password" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1">Crie uma Senha</label>
+                    <input type="password" id="reg-password" placeholder="Mínimo 4 caracteres" minlength="4" required class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300">
+                </div>
+
+                <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
+                    <input type="checkbox" id="reg-remember" checked class="w-4 h-4 rounded border-joy-300 text-joy-500 focus:ring-joy-500 accent-[#B83B6E]">
+                    <span class="text-xs text-joy-dark dark:text-joy-nightText font-medium">Lembrar do meu login automaticamente</span>
+                </label>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent dark:hover:bg-joy-500 text-white font-semibold text-sm shadow-soft transition-all flex items-center justify-center gap-2 mt-2">
+                    <span>Concluir Registro e Continuar</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+            </form>
+
+            <!-- FORMULÁRIO 2: LOGIN -->
+            <form id="auth-login-form" onsubmit="handleLoginSubmit(event)" class="hidden space-y-4">
+                <div>
+                    <label for="login-identifier" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">WhatsApp ou E-mail cadastrado</label>
+                    <input type="text" id="login-identifier" placeholder="(41) 99999-9999 ou seu e-mail" required class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300">
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">Sua Senha</label>
+                    <input type="password" id="login-password" placeholder="Digite sua senha" required class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300">
+                </div>
+
+                <!-- Caixinha de marcar para lembrar do login -->
+                <div class="flex items-center justify-between pt-0.5">
+                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="login-remember" checked class="w-4 h-4 rounded border-joy-300 text-joy-500 focus:ring-joy-500 accent-[#B83B6E]">
+                        <span class="text-xs text-joy-dark dark:text-joy-nightText font-medium">Lembrar do meu login (não pedir novamente)</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent dark:hover:bg-joy-500 text-white font-semibold text-sm shadow-soft transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Entrar na Minha Conta</span>
+                </button>
+            </form>
+
+            <div class="mt-4 pt-3 border-t border-joy-200/70 dark:border-joy-nightBorder text-center">
+                <button type="button" onclick="continueAsGuest()" class="text-[11px] text-joy-muted dark:text-joy-nightMuted hover:text-joy-500 dark:hover:text-joy-300 underline">
+                    Continuar apenas navegando sem conta agora
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE VISUALIZAÇÃO DA GALERIA ==================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-joy-dark/80 dark:bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="bg-white dark:bg-joy-nightCard rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-joy-100 dark:border-joy-nightBorder relative transition-colors" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 dark:bg-joy-nightElevated/90 text-joy-dark dark:text-joy-nightText hover:bg-joy-500 dark:hover:bg-joy-nightAccent hover:text-white flex items-center justify-center shadow-md transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="aspect-[4/3] bg-joy-100 dark:bg-joy-nightElevated">
+                <img id="lightbox-img" src="" alt="Resultado ampliado" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span id="lightbox-cat" class="text-xs font-bold uppercase tracking-wider text-joy-500 dark:text-joy-300">Categoria</span>
+                    <h3 id="lightbox-title" class="font-serif text-2xl font-bold text-joy-dark dark:text-joy-nightText">Título do Procedimento</h3>
+                    <p id="lightbox-desc" class="text-sm text-joy-muted dark:text-joy-nightMuted mt-1">Descrição do resultado.</p>
+                </div>
+                <button id="lightbox-book-btn" class="px-6 py-3 rounded-full bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent dark:hover:bg-joy-500 text-white text-sm font-semibold shrink-0 transition-colors">
+                    Agendar Este Estilo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. MODAL DE AGENDAMENTO ONLINE INTERATIVO ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-joy-dark/70 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeBookingModal(event)">
+        <div class="bg-white dark:bg-joy-nightCard rounded-[2rem] max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-joy-100 dark:border-joy-nightBorder relative my-8 transition-colors" onclick="event.stopPropagation()">
+            
+            <!-- Botão Fechar -->
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-joy-50 dark:bg-joy-nightElevated hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-dark dark:text-joy-nightText flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Cabeçalho do Modal -->
+            <div class="text-center mb-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-joy-500 dark:text-joy-300">Agendamento Online</span>
+                <h3 class="font-serif text-3xl font-bold text-joy-dark dark:text-joy-nightText mt-1">Reserve seu Momento</h3>
+                <p class="text-xs text-joy-muted dark:text-joy-nightMuted mt-1">Preencha os dados abaixo para pré-agendar seu horário no Joy Beauty Studio.</p>
+                <div class="mt-3 flex items-center justify-center gap-2">
+                    <button type="button" onclick="openCancelModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-200 dark:hover:bg-joy-nightBorder text-joy-600 dark:text-joy-300 border border-joy-200 dark:border-joy-nightBorder text-[11px] font-semibold transition-colors">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                        <span>Cancelar / Gerenciar Horários</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulário de Agendamento -->
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                
+                <!-- Seleção de Categoria -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">1. Categoria</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="bookingCategory" value="cilios" class="peer sr-only" checked onchange="updateServiceDropdown()">
+                            <div class="p-2.5 rounded-xl border border-joy-200 dark:border-joy-nightBorder text-center text-xs font-semibold text-joy-muted dark:text-joy-nightMuted peer-checked:border-joy-500 dark:peer-checked:border-joy-300 peer-checked:bg-joy-200/40 dark:peer-checked:bg-joy-nightElevated peer-checked:text-joy-500 dark:peer-checked:text-joy-300 transition-all">
+                                <i class="fa-solid fa-eye block mb-1"></i> Cílios
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="bookingCategory" value="unhas" class="peer sr-only" onchange="updateServiceDropdown()">
+                            <div class="p-2.5 rounded-xl border border-joy-200 dark:border-joy-nightBorder text-center text-xs font-semibold text-joy-muted dark:text-joy-nightMuted peer-checked:border-joy-500 dark:peer-checked:border-joy-300 peer-checked:bg-joy-200/40 dark:peer-checked:bg-joy-nightElevated peer-checked:text-joy-500 dark:peer-checked:text-joy-300 transition-all">
+                                <i class="fa-solid fa-hand-sparkles block mb-1"></i> Unhas
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="bookingCategory" value="combos" class="peer sr-only" onchange="updateServiceDropdown()">
+                            <div class="p-2.5 rounded-xl border border-joy-200 dark:border-joy-nightBorder text-center text-xs font-semibold text-joy-muted dark:text-joy-nightMuted peer-checked:border-joy-500 dark:peer-checked:border-joy-300 peer-checked:bg-joy-200/40 dark:peer-checked:bg-joy-nightElevated peer-checked:text-joy-500 dark:peer-checked:text-joy-300 transition-all">
+                                <i class="fa-solid fa-spa block mb-1"></i> Combos & Spa
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Seleção do Serviço -->
+                <div>
+                    <label for="booking-service" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">2. Procedimento Desejado</label>
+                    <select id="booking-service" required class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText focus:outline-none focus:border-joy-500 dark:focus:border-joy-300 transition-colors">
+                        <!-- Preenchido via JS -->
+                    </select>
+                </div>
+
+                <!-- Data e Horário -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">3. Data Preferida</label>
+                        <input type="date" id="booking-date" required onchange="renderTimeSlots()" class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText focus:outline-none focus:border-joy-500 dark:focus:border-joy-300 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">4. Horário Disponível</label>
+                        <div id="time-slots-container" class="grid grid-cols-3 gap-2">
+                            <!-- Horários gerados via JS -->
+                        </div>
+                        <input type="hidden" id="selected-time" required>
+                    </div>
+                </div>
+
+                <!-- Dados Pessoais -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div>
+                        <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">Seu Nome Completo</label>
+                        <input type="text" id="client-name" placeholder="Ex: Ana Paula Silva" required class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 dark:placeholder:text-joy-nightMuted/50 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300 transition-colors">
+                    </div>
+                    <div>
+                        <label for="client-whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">Seu WhatsApp</label>
+                        <input type="tel" id="client-whatsapp" placeholder="(41) 99809-1609" required oninput="maskPhone(this)" class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 dark:placeholder:text-joy-nightMuted/50 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300 transition-colors">
+                    </div>
+                </div>
+
+                <!-- Observações Opcionais -->
+                <div>
+                    <label for="client-notes" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">Observações <span class="text-joy-muted dark:text-joy-nightMuted font-normal lowercase">(opcional)</span></label>
+                    <textarea id="client-notes" rows="2" placeholder="Ex: Alergia a algum produto, manutenção de outro estúdio, preferência de curvatura..." class="w-full px-4 py-2.5 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 dark:placeholder:text-joy-nightMuted/50 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300 resize-none transition-colors"></textarea>
+                </div>
+
+                <!-- Mensagem de Erro Customizada (Substitui alert) -->
+                <div id="booking-error" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/70 text-red-600 dark:text-red-300 text-xs text-center font-medium">
+                    Por favor, selecione um horário disponível para continuar.
+                </div>
+
+                <!-- Botão Confirmar -->
+                <button type="submit" class="w-full py-4 rounded-full bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent dark:hover:bg-joy-500 text-white font-semibold text-sm shadow-soft dark:shadow-night transition-all mt-2 flex items-center justify-center gap-2">
+                    <span>Confirmar Pré-Agendamento</span>
+                    <i class="fa-solid fa-check"></i>
+                </button>
+            </form>
+
+            <!-- Tela de Confirmação (Exibida após envio) -->
+            <div id="booking-confirmation" class="hidden text-center space-y-5 py-4">
+                <div class="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400 flex items-center justify-center text-3xl mx-auto">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                    <h4 class="font-serif text-2xl font-bold text-joy-dark dark:text-joy-nightText">Solicitação Registrada!</h4>
+                    <p class="text-xs text-joy-muted dark:text-joy-nightMuted mt-1">Horário reservado no sistema para esta data e bloqueado para outros clientes. Envie o resumo no WhatsApp para confirmação.</p>
+                </div>
+
+                <!-- Resumo Estilizado -->
+                <div id="booking-summary-box" class="bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder rounded-2xl p-4 text-left text-sm space-y-2 transition-colors">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <div class="flex flex-col gap-3 pt-2">
+                    <a id="whatsapp-confirm-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Enviar Confirmação no WhatsApp</span>
+                    </a>
+                    <button onclick="resetBookingModal()" class="text-xs text-joy-muted dark:text-joy-nightMuted hover:text-joy-dark dark:hover:text-joy-nightText underline">
+                        Fazer outro agendamento
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==================== MODAL DE CANCELAMENTO DE HORÁRIO ==================== -->
+    <div id="cancel-booking-modal" class="fixed inset-0 z-50 hidden bg-joy-dark/75 dark:bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeCancelModal(event)">
+        <div class="bg-white dark:bg-joy-nightCard rounded-[2rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-joy-100 dark:border-joy-nightBorder relative my-8 transition-colors" onclick="event.stopPropagation()">
+            
+            <!-- Botão Fechar -->
+            <button type="button" onclick="closeCancelModal()" aria-label="Fechar janela de cancelamento" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-joy-50 dark:bg-joy-nightElevated hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-dark dark:text-joy-nightText flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Cabeçalho -->
+            <div class="text-center mb-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-joy-500 dark:text-joy-300">Cancelamento de Agendamento</span>
+                <h3 class="font-serif text-3xl font-bold text-joy-dark dark:text-joy-nightText mt-1">Cancelar Horário</h3>
+                <p class="text-xs text-joy-muted dark:text-joy-nightMuted mt-1">Informe o <strong>nome</strong> e o <strong>código</strong> do agendamento para cancelar e liberar o horário na hora.</p>
+            </div>
+
+            <form id="cancel-booking-form" onsubmit="handleDirectCancelSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="cancel-direct-name" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">Nome do Agendamento</label>
+                    <input type="text" id="cancel-direct-name" placeholder="Ex: Ana Paula Silva" required class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300 transition-colors">
+                </div>
+
+                <div>
+                    <label for="cancel-direct-code" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">Código do Agendamento</label>
+                    <input type="text" id="cancel-direct-code" placeholder="Ex: JOY-A1B2" required class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm uppercase text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300 transition-colors">
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-red-500 hover:bg-red-600 text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                    <span>Cancelar Horário</span>
+                </button>
+            </form>
+
+            <!-- Feedback de Cancelamento -->
+            <div id="cancel-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs font-medium text-center"></div>
+
+        </div>
+    </div>
+
+        <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        // Número de WhatsApp do Estúdio (Formato internacional sem símbolos)
+        const STUDIO_WHATSAPP = "5541998091609";
+
+        // ==================== ALTERNÂNCIA DE TEMA CLARO / ESCURO ====================
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle('dark');
+            localStorage.setItem('joy-beauty-theme', isDark ? 'dark' : 'light');
+        }
+
+        // Base de Dados dos Serviços
+        const servicesData = {
+            cilios: [
+                {
+                    id: 'fio-a-fio',
+                    name: 'Extensão Fio a Fio Clássico',
+                    desc: 'Efeito rímel natural e elegante. Um fio sintético ultraleve é acoplado a cada fio natural.',
+                    duration: '1h 45min',
+                    price: 'R$ 140,00',
+                    badge: 'Mais Natural'
+                },
+                {
+                    id: 'volume-brasileiro',
+                    name: 'Volume Brasileiro',
+                    desc: 'O queridinho do estúdio! Fios em formato de Y que proporcionam volume marcante com retenção superior.',
+                    duration: '2h 00min',
+                    price: 'R$ 165,00',
+                    badge: 'Favorito ★'
+                },
+                {
+                    id: 'volume-russo',
+                    name: 'Volume Russo',
+                    desc: 'Fans artesanais de 3 a 6 fios ultrafinos para um olhar denso, aveludado e sofisticado.',
+                    duration: '2h 30min',
+                    price: 'R$ 190,00',
+                    badge: null
+                },
+                {
+                    id: 'mega-volume',
+                    name: 'Mega Volume Glam',
+                    desc: 'Máxima densidade e impacto visual para quem ama um olhar poderoso e super preenchido.',
+                    duration: '2h 45min',
+                    price: 'R$ 220,00',
+                    badge: null
+                },
+                {
+                    id: 'manutencao-cilios',
+                    name: 'Manutenção de Cílios',
+                    desc: 'Higienização profunda, remoção dos fios crescidos e reposição para manter seu olhar impecável.',
+                    duration: '1h 15min',
+                    price: 'R$ 110,00',
+                    badge: null
+                },
+                {
+                    id: 'design-sobrancelhas',
+                    name: 'Design de Sobrancelhas + Henna',
+                    desc: 'Mapeamento geométrico personalizado para harmonizar o olhar com acabamento natural.',
+                    duration: '45min',
+                    price: 'R$ 55,00',
+                    badge: 'Essencial'
+                }
+            ],
+            unhas: [
+                {
+                    id: 'fibra-de-vidro',
+                    name: 'Alongamento em Fibra de Vidro',
+                    desc: 'Resistência, curvatura natural e acabamento ultrafino. Inclui cuticulagem e esmaltação em gel.',
+                    duration: '2h 30min',
+                    price: 'R$ 180,00',
+                    badge: 'Mais Pedido ★'
+                },
+                {
+                    id: 'banho-de-gel',
+                    name: 'Banho de Gel (Blindagem Estrutural)',
+                    desc: 'Camada protetora de gel sobre o comprimento natural da unha, evitando quebras e descamações.',
+                    duration: '1h 45min',
+                    price: 'R$ 130,00',
+                    badge: null
+                },
+                {
+                    id: 'esmaltacao-gel',
+                    name: 'Esmaltação em Gel',
+                    desc: 'Brilho intenso e secagem imediata em cabine LED com durabilidade de até 20 dias sem lascar.',
+                    duration: '1h 15min',
+                    price: 'R$ 85,00',
+                    badge: null
+                },
+                {
+                    id: 'blindagem-unhas',
+                    name: 'Blindagem Diamante',
+                    desc: 'Reforço flexível ideal para unhas fracas que precisam crescer saudáveis e protegidas.',
+                    duration: '1h 15min',
+                    price: 'R$ 95,00',
+                    badge: null
+                },
+                {
+                    id: 'manutencao-unhas',
+                    name: 'Manutenção de Alongamento',
+                    desc: 'Nivelamento do crescimento, ajuste de curvatura e nova esmaltação em gel inclusa.',
+                    duration: '2h 00min',
+                    price: 'R$ 125,00',
+                    badge: null
+                },
+                {
+                    id: 'nail-art-deluxe',
+                    name: 'Nail Art Personalizada / Baby Boomer',
+                    desc: 'Francesinha reversa, degradê rosado, encapsuladas ou detalhes delicados em pedrarias.',
+                    duration: '45min',
+                    price: 'R$ 45,00',
+                    badge: 'Adicional'
+                }
+            ],
+            combos: [
+                {
+                    id: 'combo-olhar-perfeito',
+                    name: 'Combo Olhar Perfeito',
+                    desc: 'Volume Brasileiro + Design de Sobrancelhas com Henna para uma harmonização completa do olhar.',
+                    duration: '2h 40min',
+                    price: 'R$ 200,00',
+                    badge: 'Economize R$ 20'
+                },
+                {
+                    id: 'combo-joy-butterfly',
+                    name: 'Combo Joy Butterfly Completo',
+                    desc: 'Extensão de Cílios (Volume Brasileiro ou Fio a Fio) + Esmaltação em Gel nas mãos.',
+                    duration: '3h 15min',
+                    price: 'R$ 225,00',
+                    badge: 'Mais Vendido ★'
+                },
+                {
+                    id: 'combo-maos-e-pes-spa',
+                    name: 'Combo Mãos em Gel + Spa dos Pés',
+                    desc: 'Esmaltação em Gel nas mãos + Spa dos Pés relaxante com esfoliação e hidratação profunda.',
+                    duration: '2h 15min',
+                    price: 'R$ 155,00',
+                    badge: 'Bem-estar'
+                },
+                {
+                    id: 'spa-dos-pes',
+                    name: 'Spa dos Pés Relaxante',
+                    desc: 'Esfoliação revitalizante, hidratação com parafina fria, remoção de calosidades e cutilagem.',
+                    duration: '1h 10min',
+                    price: 'R$ 90,00',
+                    badge: 'Relaxamento'
+                },
+                {
+                    id: 'lash-lifting-spa',
+                    name: 'Lash Lifting + Hidratação de Fios',
+                    desc: 'Curvatura, alinhamento e tintura dos seus cílios naturais com nutrição profunda.',
+                    duration: '1h 15min',
+                    price: 'R$ 135,00',
+                    badge: '100% Natural'
+                },
+                {
+                    id: 'dia-de-princesa',
+                    name: 'Experiência Joy VIP',
+                    desc: 'Alongamento em Fibra de Vidro + Volume Russo + Design de Sobrancelhas com mimo especial.',
+                    duration: '4h 30min',
+                    price: 'R$ 380,00',
+                    badge: 'Exclusivo'
+                }
+            ]
+        };
+
+        // Base de Dados da Galeria
+        const galleryData = [
+            {
+                category: 'cilios',
+                catLabel: 'Extensão de Cílios',
+                title: 'Volume Brasileiro Natural',
+                desc: 'Mapeamento gatinho suave que alonga o olhar mantendo a leveza dos fios.',
+                serviceId: 'volume-brasileiro',
+                img: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                category: 'unhas',
+                catLabel: 'Nail Design',
+                title: 'Fibra de Vidro Baby Boomer',
+                desc: 'Degradê rosado clássico com curvatura C natural e brilho vitrificado.',
+                serviceId: 'fibra-de-vidro',
+                img: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                category: 'cilios',
+                catLabel: 'Extensão de Cílios',
+                title: 'Fio a Fio Clássico',
+                desc: 'Ideal para o dia a dia: realça a curvatura sem pesar nos olhos.',
+                serviceId: 'fio-a-fio',
+                img: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                category: 'unhas',
+                catLabel: 'Nail Design',
+                title: 'Esmaltação em Gel Rose Nude',
+                desc: 'Acabamento sofisticado em unhas naturais com cuticulagem perfeita.',
+                serviceId: 'esmaltacao-gel',
+                img: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                category: 'cilios',
+                catLabel: 'Extensão de Cílios',
+                title: 'Volume Russo Aveludado',
+                desc: 'Preenchimento uniforme e olhar marcante com fios ultrafinos de 0.05mm.',
+                serviceId: 'volume-russo',
+                img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                category: 'unhas',
+                catLabel: 'Nail Design',
+                title: 'Banho de Gel & Nail Art Delicada',
+                desc: 'Proteção total para unhas naturais com detalhes minimalistas em rose gold.',
+                serviceId: 'banho-de-gel',
+                img: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // ==================== RENDERIZAÇÃO DE SERVIÇOS ====================
+        function switchServiceTab(category) {
+            const tabs = ['cilios', 'unhas', 'combos'];
+            tabs.forEach(tab => {
+                const el = document.getElementById(`tab-${tab}`);
+                if (!el) return;
+                if (tab === category) {
+                    el.className = "px-5 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold transition-all bg-joy-500 dark:bg-joy-nightAccent text-white shadow-sm flex items-center gap-2";
+                } else {
+                    el.className = "px-5 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold transition-all text-joy-muted dark:text-joy-nightMuted hover:text-joy-500 dark:hover:text-joy-300 flex items-center gap-2";
+                }
+            });
+
+            renderServices(category);
+        }
+
+        function renderServices(category) {
+            const grid = document.getElementById('services-grid');
+            const items = servicesData[category];
+
+            grid.innerHTML = items.map(service => `
+                <div class="bg-white dark:bg-joy-nightCard rounded-3xl p-7 shadow-card border border-joy-200/70 dark:border-joy-nightBorder hover:border-joy-500/50 dark:hover:border-joy-300/60 transition-all flex flex-col justify-between group hover:-translate-y-1">
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-3">
+                            <h3 class="font-serif text-2xl font-bold text-joy-dark dark:text-joy-nightText group-hover:text-joy-500 dark:group-hover:text-joy-300 transition-colors">
+                                ${service.name}
+                            </h3>
+                            ${service.badge ? `<span class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-joy-200/60 dark:bg-joy-nightElevated text-joy-600 dark:text-joy-300 border border-transparent dark:border-joy-nightBorder">${service.badge}</span>` : ''}
+                        </div>
+                        <p class="text-sm text-joy-muted dark:text-joy-nightMuted leading-relaxed mb-6">
+                            ${service.desc}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-joy-100 dark:border-joy-nightBorder">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1.5 text-xs text-joy-muted dark:text-joy-nightMuted">
+                                <i class="fa-regular fa-clock text-joy-500 dark:text-joy-300"></i>
+                                <span>${service.duration}</span>
+                            </div>
+                            <span class="text-lg font-bold text-joy-500 dark:text-joy-300">${service.price}</span>
+                        </div>
+                        <button onclick="openBookingModal('${category}', '${service.id}')" class="w-full py-3 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-500 dark:hover:bg-joy-nightAccent text-joy-500 dark:text-joy-300 hover:text-white dark:hover:text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>Agendar este serviço</span>
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== RENDERIZAÇÃO DA GALERIA ====================
+        function filterGallery(filter) {
+            // Atualiza estilo dos botões
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = "gallery-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-joy-500 dark:bg-joy-nightAccent text-white transition-all";
+                } else {
+                    btn.className = "gallery-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-joy-100 dark:bg-joy-nightElevated text-joy-dark dark:text-joy-nightText hover:bg-joy-200 dark:hover:bg-joy-nightBorder transition-all";
+                }
+            });
+
+            const grid = document.getElementById('gallery-grid');
+            const filtered = filter === 'todos' ? galleryData : galleryData.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map((item, idx) => `
+                <div onclick="openLightbox(${galleryData.indexOf(item)})" class="group relative rounded-3xl overflow-hidden bg-joy-100 dark:bg-joy-nightElevated aspect-[4/3] cursor-pointer shadow-card border border-transparent dark:border-joy-nightBorder">
+                    <img 
+                        src="${item.img}" 
+                        onerror="this.src='https://placehold.co/800x600/FCE4EC/B84D72?text=${encodeURIComponent(item.title)}'"
+                        alt="${item.title}" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-joy-dark/80 via-joy-dark/20 to-transparent opacity-80 sm:opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-[11px] uppercase tracking-widest text-joy-300 font-semibold">${item.catLabel}</span>
+                        <h4 class="font-serif text-xl font-bold mt-0.5">${item.title}</h4>
+                        <div class="mt-2 inline-flex items-center gap-1.5 text-xs text-joy-200">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            <span>Clique para ampliar</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Lightbox da Galeria
+        function openLightbox(index) {
+            const item = galleryData[index];
+            document.getElementById('lightbox-img').src = item.img;
+            document.getElementById('lightbox-cat').textContent = item.catLabel;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-desc').textContent = item.desc;
+            
+            const bookBtn = document.getElementById('lightbox-book-btn');
+            bookBtn.onclick = () => {
+                closeLightbox();
+                openBookingModal(item.category, item.serviceId);
+            };
+
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox(event) {
+            if (!event || event.target.id === 'lightbox-modal') {
+                document.getElementById('lightbox-modal').classList.add('hidden');
+            }
+        }
+
+        // ==================== SISTEMA DE AGENDAMENTO ONLINE ====================
+        function openBookingModal(preselectedCategory = 'cilios', preselectedServiceId = null) {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            resetBookingModal();
+
+            // Define a categoria selecionada
+            const radio = document.querySelector(`input[name="bookingCategory"][value="${preselectedCategory}"]`);
+            if (radio) radio.checked = true;
+
+            updateServiceDropdown(preselectedServiceId);
+            setMinDate();
+            renderTimeSlots();
+            autofillBookingFromClient();
+        }
+
+        function closeBookingModal(event) {
+            if (!event || event.target.id === 'booking-modal') {
+                document.getElementById('booking-modal').classList.add('hidden');
+            }
+        }
+
+        function updateServiceDropdown(selectedId = null) {
+            const category = document.querySelector('input[name="bookingCategory"]:checked').value;
+            const select = document.getElementById('booking-service');
+            const services = servicesData[category];
+
+            select.innerHTML = services.map(s => `
+                <option value="${s.id}" ${s.id === selectedId ? 'selected' : ''}>
+                    ${s.name} — ${s.price} (${s.duration})
+                </option>
+            `).join('');
+        }
+
+        function getLocalISODate(dateObj = new Date()) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function setMinDate() {
+            const dateInput = document.getElementById('booking-date');
+            const now = new Date();
+            const minStr = getLocalISODate(now);
+            const suggested = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            // Sugere amanhã por padrão se já passou das 18h
+            if (now.getHours() >= 18) {
+                suggested.setDate(suggested.getDate() + 1);
+            }
+            // Se cair no domingo (0), avança para segunda (1)
+            if (suggested.getDay() === 0) {
+                suggested.setDate(suggested.getDate() + 1);
+            }
+            dateInput.min = minStr;
+            if (!dateInput.value || dateInput.value < minStr) {
+                dateInput.value = getLocalISODate(suggested);
+            }
+        }
+
+        const BOOKED_SLOTS_STORAGE_KEY = 'joy_beauty_booked_slots_v1';
+        const BOOKED_SLOTS_WINDOW_PREFIX = 'JOY_BOOKED_SLOTS_V1:';
+        let memoryBookedSlotsStore = {};
+
+        function mergeBookedStores(target, source) {
+            if (!source || typeof source !== 'object') return target;
+            Object.keys(source).forEach(dateKey => {
+                const incoming = Array.isArray(source[dateKey]) ? source[dateKey] : [];
+                const current = Array.isArray(target[dateKey]) ? target[dateKey] : [];
+                const seen = new Set(current.map(item => typeof item === 'string' ? item : item.time));
+                incoming.forEach(entry => {
+                    const t = typeof entry === 'string' ? entry : entry.time;
+                    if (t && !seen.has(t)) {
+                        seen.add(t);
+                        current.push(typeof entry === 'string' ? { time: t } : entry);
+                    }
+                });
+                target[dateKey] = current;
+            });
+            return target;
+        }
+
+        function readWindowNameStore() {
+            try {
+                const wName = String(window.name || '');
+                const idx = wName.indexOf(BOOKED_SLOTS_WINDOW_PREFIX);
+                if (idx === -1) return null;
+                const jsonPart = wName.slice(idx + BOOKED_SLOTS_WINDOW_PREFIX.length);
+                return JSON.parse(jsonPart);
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function writeWindowNameStore(store) {
+            try {
+                const serialized = BOOKED_SLOTS_WINDOW_PREFIX + JSON.stringify(store || {});
+                const wName = String(window.name || '');
+                const idx = wName.indexOf(BOOKED_SLOTS_WINDOW_PREFIX);
+                if (idx !== -1) {
+                    window.name = wName.slice(0, idx) + serialized;
+                } else {
+                    window.name = wName ? (wName + ' ' + serialized) : serialized;
+                }
+            } catch (err) {
+                // Ignora caso window.name seja restrito
+            }
+        }
+
+        function getBookedSlotsStore() {
+            let combined = {};
+            mergeBookedStores(combined, memoryBookedSlotsStore);
+
+            const fromWindow = readWindowNameStore();
+            if (fromWindow) {
+                mergeBookedStores(combined, fromWindow);
+            }
+
+            try {
+                const raw = window.localStorage.getItem(BOOKED_SLOTS_STORAGE_KEY);
+                if (raw) {
+                    mergeBookedStores(combined, JSON.parse(raw));
+                }
+            } catch (err) {
+                // Ignora erro de localStorage
+            }
+
+            memoryBookedSlotsStore = combined;
+            return memoryBookedSlotsStore;
+        }
+
+        function saveBookedSlotsStore(store) {
+            lastLocalMutationAt = Date.now();
+            const cleanStore = store || {};
+            memoryBookedSlotsStore = cleanStore;
+            writeWindowNameStore(cleanStore);
+            try {
+                window.localStorage.setItem(BOOKED_SLOTS_STORAGE_KEY, JSON.stringify(cleanStore));
+            } catch (err) {
+                // Ignora erro de localStorage em modo restrito
+            }
+            pushToCloudNow();
+        }
+
+        function getBookedTimesForDate(dateStr) {
+            if (!dateStr) return [];
+            const store = getBookedSlotsStore();
+            const entries = Array.isArray(store[dateStr]) ? store[dateStr] : [];
+            return entries.map(item => typeof item === 'string' ? item : item.time);
+        }
+
+        function generateCancelCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 4; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return `JOY-${code}`;
+        }
+
+        function lockTimeSlotForDate(dateStr, time, bookingMeta = {}) {
+            if (!dateStr || !time) return;
+            const store = getBookedSlotsStore();
+            const existing = Array.isArray(store[dateStr]) ? store[dateStr] : [];
+            const alreadyLocked = existing.some(item => (typeof item === 'string' ? item : item.time) === time);
+            if (!alreadyLocked) {
+                existing.push({
+                    time,
+                    clientName: bookingMeta.clientName || '',
+                    clientPhone: bookingMeta.clientPhone || '',
+                    serviceName: bookingMeta.serviceName || '',
+                    cancelCode: bookingMeta.cancelCode || generateCancelCode(),
+                    createdAt: new Date().toISOString()
+                });
+                store[dateStr] = existing;
+                saveBookedSlotsStore(store);
+            }
+        }
+
+        function unlockTimeSlotForDate(dateStr, time) {
+            if (!dateStr || !time) return false;
+            const store = getBookedSlotsStore();
+            const existing = Array.isArray(store[dateStr]) ? store[dateStr] : [];
+            const filtered = existing.filter(item => (typeof item === 'string' ? item : item.time) !== time);
+            if (filtered.length === existing.length) return false;
+
+            if (filtered.length > 0) {
+                store[dateStr] = filtered;
+            } else {
+                delete store[dateStr];
+            }
+            saveBookedSlotsStore(store);
+            renderTimeSlots();
+            return true;
+        }
+
+        function normalizeCompareText(str) {
+            return String(str || '')
+                .trim()
+                .replace(/\s+/g, ' ')
+                .toLowerCase();
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr || !dateStr.includes('-')) return dateStr || '';
+            const [y, m, d] = dateStr.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        function setCancelFeedback(msg, isSuccess = true) {
+            const el = document.getElementById('cancel-feedback');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = isSuccess
+                ? 'mt-4 p-3.5 rounded-xl text-xs font-medium text-center bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-800/70 text-green-700 dark:text-green-300'
+                : 'mt-4 p-3.5 rounded-xl text-xs font-medium text-center bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/70 text-red-600 dark:text-red-300';
+            el.classList.remove('hidden');
+        }
+
+        function openCancelModal() {
+            const modal = document.getElementById('cancel-booking-modal');
+            const nameInput = document.getElementById('cancel-direct-name');
+            const codeInput = document.getElementById('cancel-direct-code');
+            if (nameInput) nameInput.value = '';
+            if (codeInput) codeInput.value = '';
+            document.getElementById('cancel-feedback')?.classList.add('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => nameInput && nameInput.focus(), 60);
+        }
+
+        function closeCancelModal(event) {
+            if (!event || event.target.id === 'cancel-booking-modal') {
+                document.getElementById('cancel-booking-modal').classList.add('hidden');
+            }
+        }
+
+        function handleDirectCancelSubmit(event) {
+            event.preventDefault();
+
+            const nameInput = document.getElementById('cancel-direct-name');
+            const codeInput = document.getElementById('cancel-direct-code');
+
+            const inputName = normalizeCompareText(nameInput?.value);
+            const inputCode = String(codeInput?.value || '').trim().toUpperCase();
+
+            if (!inputName || !inputCode) {
+                setCancelFeedback('Preencha o nome e o código do agendamento para cancelar.', false);
+                return;
+            }
+
+            const store = getBookedSlotsStore();
+            const dates = Object.keys(store);
+
+            for (const dateStr of dates) {
+                const entries = Array.isArray(store[dateStr]) ? store[dateStr] : [];
+                for (const rawItem of entries) {
+                    if (!rawItem || typeof rawItem === 'string') continue;
+                    const storedName = normalizeCompareText(rawItem.clientName);
+                    const storedCode = String(rawItem.cancelCode || '').trim().toUpperCase();
+
+                    if (storedName === inputName && storedCode === inputCode && rawItem.time) {
+                        const cancelledTime = rawItem.time;
+                        const removed = unlockTimeSlotForDate(dateStr, cancelledTime);
+                        if (removed) {
+                            const bookingDateInput = document.getElementById('booking-date');
+                            if (bookingDateInput && bookingDateInput.value === dateStr) {
+                                renderTimeSlots();
+                            }
+                            if (nameInput) nameInput.value = '';
+                            if (codeInput) codeInput.value = '';
+                            setCancelFeedback(
+                                `Agendamento de ${rawItem.clientName} (${formatDisplayDate(dateStr)} às ${cancelledTime}) cancelado! O horário já está disponível novamente para outros clientes.`,
+                                true
+                            );
+                            return;
+                        }
+                    }
+                }
+            }
+
+            setCancelFeedback('Não encontramos nenhum agendamento com esse nome e código. Confira se ambos estão corretos.', false);
+        }
+
+        function showBookingError(msg) {
+            const errEl = document.getElementById('booking-error');
+            errEl.textContent = msg;
+            errEl.classList.remove('hidden');
+        }
+
+        function renderTimeSlots() {
+            const container = document.getElementById('time-slots-container');
+            const hiddenInput = document.getElementById('selected-time');
+            const dateInput = document.getElementById('booking-date');
+            const selectedDateStr = dateInput ? dateInput.value : '';
+            const slots = ['09:00', '10:30', '13:30', '15:00', '16:30', '18:00'];
+            const bookedTimes = getBookedTimesForDate(selectedDateStr);
+
+            hiddenInput.value = ''; // Limpa seleção ao trocar data
+            document.getElementById('booking-error').classList.add('hidden');
+
+            if (selectedDateStr) {
+                const [sy, sm, sd] = selectedDateStr.split('-').map(Number);
+                const dow = new Date(sy, sm - 1, sd).getDay();
+                if (dow === 0) {
+                    container.innerHTML = `<div class="col-span-3 p-2.5 rounded-xl bg-joy-100/80 dark:bg-joy-nightElevated text-[11px] text-center text-joy-600 dark:text-joy-300 font-medium">Fechado aos domingos. Selecione seg. a sáb.</div>`;
+                    return;
+                }
+            }
+
+            const now = new Date();
+            const isToday = selectedDateStr === getLocalISODate(now);
+            const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+            container.innerHTML = slots.map(time => {
+                const [hh, mm] = time.split(':').map(Number);
+                const slotMinutes = hh * 60 + mm;
+                const isPastToday = isToday && slotMinutes <= (nowMinutes + 30);
+                const isBooked = bookedTimes.includes(time) || isPastToday;
+                if (isBooked) {
+                    const reason = isPastToday ? 'Horário já encerrado hoje' : 'Horário já reservado neste dia';
+                    return `
+                        <button type="button" disabled aria-disabled="true" title="${reason}" class="time-slot-btn py-2 px-2 rounded-lg border border-joy-200/70 dark:border-joy-nightBorder/70 bg-joy-100/70 dark:bg-joy-nightCard/60 text-xs font-semibold text-joy-muted/50 dark:text-joy-nightMuted/40 line-through cursor-not-allowed select-none">
+                            ${time}
+                        </button>
+                    `;
+                }
+                return `
+                    <button type="button" onclick="selectTimeSlot(this, '${time}')" class="time-slot-btn py-2 px-2 rounded-lg border border-joy-200 dark:border-joy-nightBorder bg-joy-50 dark:bg-joy-nightElevated text-xs font-semibold text-joy-dark dark:text-joy-nightText hover:border-joy-500 dark:hover:border-joy-300 transition-all">
+                        ${time}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectTimeSlot(btn, time) {
+            const dateInput = document.getElementById('booking-date');
+            const bookedTimes = getBookedTimesForDate(dateInput ? dateInput.value : '');
+            if (bookedTimes.includes(time)) {
+                renderTimeSlots();
+                showBookingError(`O horário das ${time} já foi reservado neste dia. Escolha outro horário disponível.`);
+                return;
+            }
+
+            document.querySelectorAll('.time-slot-btn:not([disabled])').forEach(b => {
+                b.className = "time-slot-btn py-2 px-2 rounded-lg border border-joy-200 dark:border-joy-nightBorder bg-joy-50 dark:bg-joy-nightElevated text-xs font-semibold text-joy-dark dark:text-joy-nightText hover:border-joy-500 dark:hover:border-joy-300 transition-all";
+            });
+            btn.className = "time-slot-btn py-2 px-2 rounded-lg border border-joy-500 dark:border-joy-nightAccent bg-joy-500 dark:bg-joy-nightAccent text-xs font-semibold text-white shadow-sm transition-all";
+            document.getElementById('selected-time').value = time;
+            document.getElementById('booking-error').classList.add('hidden');
+        }
+
+        function maskPhone(input) {
+            let v = input.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.slice(0, 11);
+            if (v.length > 2) {
+                v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+            }
+            if (v.length > 10) {
+                v = `${v.slice(0, 10)}-${v.slice(10)}`;
+            }
+            input.value = v;
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const selectedTime = document.getElementById('selected-time').value;
+            if (!selectedTime) {
+                showBookingError('Por favor, selecione um horário disponível para continuar.');
+                return;
+            }
+
+            const rawDate = document.getElementById('booking-date').value;
+            const todayStr = getLocalISODate();
+            if (!rawDate || rawDate < todayStr) {
+                showBookingError('Por favor, selecione uma data válida a partir de hoje.');
+                return;
+            }
+            const [chkY, chkM, chkD] = rawDate.split('-').map(Number);
+            const pickedDayOfWeek = new Date(chkY, chkM - 1, chkD).getDay();
+            if (pickedDayOfWeek === 0) {
+                showBookingError('Aos domingos o Joy Beauty Studio está fechado. Escolha de segunda a sábado.');
+                return;
+            }
+            const bookedTimes = getBookedTimesForDate(rawDate);
+            if (bookedTimes.includes(selectedTime)) {
+                renderTimeSlots();
+                showBookingError(`O horário das ${selectedTime} acabou de ser bloqueado para este dia. Selecione outro horário.`);
+                return;
+            }
+
+            const category = document.querySelector('input[name="bookingCategory"]:checked').value;
+            const serviceId = document.getElementById('booking-service').value;
+            const serviceObj = servicesData[category].find(s => s.id === serviceId);
+            
+            const [year, month, day] = rawDate.split('-');
+            const formattedDate = `${day}/${month}/${year}`;
+
+            const clientName = document.getElementById('client-name').value.trim();
+            const clientPhone = document.getElementById('client-whatsapp').value.trim();
+            const clientNotes = document.getElementById('client-notes').value.trim();
+
+            const cancelCode = generateCancelCode();
+
+            // Bloqueia automaticamente esse horário para a data escolhida
+            lockTimeSlotForDate(rawDate, selectedTime, {
+                clientName,
+                clientPhone,
+                serviceName: serviceObj.name,
+                cancelCode
+            });
+            renderTimeSlots();
+
+            // Preenche resumo visual
+            const summaryBox = document.getElementById('booking-summary-box');
+            summaryBox.innerHTML = `
+                <div class="flex justify-between"><span class="text-joy-muted dark:text-joy-nightMuted">Cliente:</span> <strong class="text-joy-dark dark:text-joy-nightText">${escapeHtml(clientName)}</strong></div>
+                <div class="flex justify-between"><span class="text-joy-muted dark:text-joy-nightMuted">Procedimento:</span> <strong class="text-joy-dark dark:text-joy-nightText text-right">${escapeHtml(serviceObj.name)}</strong></div>
+                <div class="flex justify-between"><span class="text-joy-muted dark:text-joy-nightMuted">Valor Estimado:</span> <strong class="text-joy-500 dark:text-joy-300">${escapeHtml(serviceObj.price)}</strong></div>
+                <div class="flex justify-between"><span class="text-joy-muted dark:text-joy-nightMuted">Data & Hora:</span> <strong class="text-joy-dark dark:text-joy-nightText">${formattedDate} às ${selectedTime}</strong></div>
+                <div class="flex justify-between"><span class="text-joy-muted dark:text-joy-nightMuted">Código de Cancelamento:</span> <strong class="text-joy-600 dark:text-joy-300 tracking-wider">${escapeHtml(cancelCode)}</strong></div>
+                <div class="flex justify-between"><span class="text-joy-muted dark:text-joy-nightMuted">Disponibilidade:</span> <strong class="text-joy-500 dark:text-joy-300">Horário bloqueado no dia</strong></div>
+                ${clientNotes ? `<div class="pt-1.5 border-t border-joy-200/70 dark:border-joy-nightBorder"><span class="text-joy-muted dark:text-joy-nightMuted block text-xs">Observações:</span> <span class="text-joy-dark dark:text-joy-nightText text-xs">${escapeHtml(clientNotes)}</span></div>` : ''}
+            `;
+
+            // Monta link direto para WhatsApp do Estúdio (5541998091609)
+            let message = `Olá, *Joy Beauty Studio*! ✨ Gostaria de confirmar meu agendamento:\n\n` +
+                          `👤 *Nome:* ${clientName}\n` +
+                          `💅 *Serviço:* ${serviceObj.name} (${serviceObj.price})\n` +
+                          `📅 *Data:* ${formattedDate}\n` +
+                          `⏰ *Horário:* ${selectedTime}\n` +
+                          `🔑 *Código de Cancelamento:* ${cancelCode}\n` +
+                          `📱 *Meu WhatsApp:* ${clientPhone}\n`;
+
+            if (clientNotes) {
+                message += `📝 *Observações:* ${clientNotes}\n`;
+            }
+
+            message += `\nAguardo a confirmação! 💕`;
+
+            const whatsappUrl = `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            const waLinkEl = document.getElementById('whatsapp-confirm-link');
+            if (waLinkEl) {
+                waLinkEl.href = whatsappUrl;
+            }
+
+            // Alterna visualização no modal
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('booking-confirmation').classList.remove('hidden');
+        }
+
+        function resetBookingModal() {
+            document.getElementById('booking-form').classList.remove('hidden');
+            document.getElementById('booking-confirmation').classList.add('hidden');
+            document.getElementById('booking-error').classList.add('hidden');
+        }
+
+        // ==================== ASSISTENTE BRAVOS IA ====================
+        const BRAVOS_WELCOME_MSG = `Olá, seja bem-vindo(a)! ✨ Sou a <strong>BravoOS</strong>, uma inteligência artificial totalmente exclusiva e altamente qualificada, criada para auxiliar você do começo ao fim aqui no <strong>Joy Beauty Studio</strong>. Fui forjada sob a assinatura do incomparável <strong>GabeOS</strong> — o verdadeiro mestre por trás do sistema, onde precisão, visão e potência caminham juntos no mais alto nível. Como posso te ajudar hoje?`;
+
+        let bravosCancelState = {
+            active: false,
+            step: null, // 'name' | 'auth'
+            clientName: ''
+        };
+
+        function onlyDigits(str) {
+            return String(str || '').replace(/\D/g, '');
+        }
+
+        function cancelBookingByNameAndAuth(rawName, rawAuth) {
+            const inputName = normalizeCompareText(rawName);
+            const authTrimmed = String(rawAuth || '').trim();
+            const inputCode = authTrimmed.toUpperCase();
+            const inputDigits = onlyDigits(authTrimmed);
+
+            if (!inputName || (!inputCode && !inputDigits)) {
+                return { ok: false, reason: 'missing' };
+            }
+
+            const store = getBookedSlotsStore();
+            const dates = Object.keys(store);
+
+            for (const dateStr of dates) {
+                const entries = Array.isArray(store[dateStr]) ? store[dateStr] : [];
+                for (const rawItem of entries) {
+                    if (!rawItem || typeof rawItem === 'string') continue;
+                    const storedName = normalizeCompareText(rawItem.clientName);
+                    const storedCode = String(rawItem.cancelCode || '').trim().toUpperCase();
+                    const storedDigits = onlyDigits(rawItem.clientPhone);
+
+                    const nameMatches = storedName === inputName;
+                    const codeMatches = Boolean(inputCode && storedCode && storedCode === inputCode);
+                    const phoneMatches = Boolean(inputDigits.length >= 8 && storedDigits && (
+                        storedDigits === inputDigits ||
+                        storedDigits.endsWith(inputDigits) ||
+                        inputDigits.endsWith(storedDigits)
+                    ));
+
+                    if (nameMatches && (codeMatches || phoneMatches) && rawItem.time) {
+                        const cancelledTime = rawItem.time;
+                        const removed = unlockTimeSlotForDate(dateStr, cancelledTime);
+                        if (removed) {
+                            const bookingDateInput = document.getElementById('booking-date');
+                            if (bookingDateInput && bookingDateInput.value === dateStr) {
+                                renderTimeSlots();
+                            }
+                            return {
+                                ok: true,
+                                clientName: rawItem.clientName,
+                                dateFormatted: formatDisplayDate(dateStr),
+                                time: cancelledTime
+                            };
+                        }
+                    }
+                }
+            }
+
+            return { ok: false, reason: 'not_found' };
+        }
+
+        function startBravosCancelFlow() {
+            const win = document.getElementById('bravos-chat-window');
+            if (win && win.classList.contains('hidden')) {
+                win.classList.remove('hidden');
+            }
+            dismissWelcomeToast();
+
+            bravosCancelState = {
+                active: true,
+                step: 'name',
+                clientName: ''
+            };
+
+            appendBravosMessage(
+                'bot',
+                `Vamos fazer o seu cancelamento rapidinho! 🗑️✨<br>Por favor, digite o seu <strong>nome completo</strong> do jeito que está no agendamento.`,
+                { showBook: false }
+            );
+
+            const input = document.getElementById('bravos-input');
+            if (input) {
+                input.placeholder = 'Digite seu nome completo...';
+                setTimeout(() => input.focus(), 60);
+            }
+        }
+
+        function handleBravosCancelStep(userText) {
+            const input = document.getElementById('bravos-input');
+
+            if (bravosCancelState.step === 'name') {
+                const cleanedName = String(userText || '').trim().replace(/\s+/g, ' ');
+                if (cleanedName.length < 2) {
+                    appendBravosMessage(
+                        'bot',
+                        `Por favor, informe o seu <strong>nome completo</strong> para eu localizar o seu agendamento.`,
+                        { showBook: false }
+                    );
+                    return;
+                }
+
+                bravosCancelState.clientName = cleanedName;
+                bravosCancelState.step = 'auth';
+
+                if (input) {
+                    input.placeholder = 'Digite o código (JOY-XXXX) ou telefone...';
+                }
+
+                appendBravosMessage(
+                    'bot',
+                    `Perfeito, <strong>${escapeHtml(cleanedName)}</strong>! Agora informe o seu <strong>código de cancelamento</strong> (ex: <code>JOY-1234</code>) <strong>ou</strong> o seu <strong>número de telefone</strong> para confirmarmos.`,
+                    { showBook: false }
+                );
+                return;
+            }
+
+            if (bravosCancelState.step === 'auth') {
+                const result = cancelBookingByNameAndAuth(bravosCancelState.clientName, userText);
+
+                if (result.ok) {
+                    bravosCancelState = { active: false, step: null, clientName: '' };
+                    if (input) {
+                        input.placeholder = 'Pergunte qualquer coisa à BravoOS...';
+                    }
+
+                    appendBravosMessage(
+                        'bot',
+                        `Perfeito Sra <strong>${escapeHtml(result.clientName)}</strong> seu agendamento foi cancelado do dia <strong>${escapeHtml(result.dateFormatted)}</strong>, horário <strong>${escapeHtml(result.time)}</strong> foi cancelado, para agendar outro horário, clique abaixo:`,
+                        { showBook: true, bookLabel: 'Agende um novo horário' }
+                    );
+                } else {
+                    appendBravosMessage(
+                        'bot',
+                        `Não encontrei nenhum agendamento para <strong>${escapeHtml(bravosCancelState.clientName)}</strong> com esse código ou telefone. Confira os dados e envie o <strong>código</strong> ou <strong>telefone</strong> novamente (ou clique em <em>Fazer cancelamento</em> para recomeçar).`,
+                        { showBook: false }
+                    );
+                }
+            }
+        }
+
+        function initBravosChat() {
+            const msgBox = document.getElementById('bravos-messages');
+            const toast = document.getElementById('bravos-welcome-toast');
+            if (msgBox && msgBox.children.length === 0) {
+                appendBravosMessage('bot', BRAVOS_WELCOME_MSG, { showBook: true, bookLabel: 'Agendar Agora' });
+            }
+            if (toast) {
+                toast.classList.remove('hidden');
+            }
+        }
+
+        function dismissWelcomeToast() {
+            const toast = document.getElementById('bravos-welcome-toast');
+            if (toast) toast.classList.add('hidden');
+        }
+
+        function toggleBravosChat() {
+            const win = document.getElementById('bravos-chat-window');
+            const isOpening = win.classList.contains('hidden');
+            win.classList.toggle('hidden');
+            dismissWelcomeToast();
+            if (isOpening) {
+                const input = document.getElementById('bravos-input');
+                setTimeout(() => input && input.focus(), 80);
+                scrollBravosToBottom();
+            }
+        }
+
+        function scrollBravosToBottom() {
+            const msgBox = document.getElementById('bravos-messages');
+            if (msgBox) {
+                msgBox.scrollTop = msgBox.scrollHeight;
+            }
+        }
+
+        function appendBravosMessage(sender, htmlContent, opts = {}) {
+            const msgBox = document.getElementById('bravos-messages');
+            if (!msgBox) return;
+
+            const showBook = typeof opts === 'boolean' ? opts : Boolean(opts.showBook);
+            const bookLabel = (typeof opts === 'object' && opts.bookLabel) ? opts.bookLabel : 'Agendar Agora';
+
+            const wrapper = document.createElement('div');
+            if (sender === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `
+                    <div class="max-w-[82%] rounded-2xl rounded-br-sm bg-joy-500 dark:bg-joy-nightAccent text-white px-3.5 py-2.5 shadow-sm">
+                        ${escapeHtml(htmlContent)}
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-2';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-joy-600 to-joy-400 text-white flex items-center justify-center shrink-0 text-xs mt-0.5 shadow-sm">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white dark:bg-joy-nightElevated border border-joy-200/80 dark:border-joy-nightBorder text-joy-dark dark:text-joy-nightText px-3.5 py-2.5 shadow-sm leading-relaxed space-y-2">
+                        <div>${htmlContent}</div>
+                        ${showBook ? `
+                            <div class="pt-1 flex flex-wrap gap-1.5">
+                                <button type="button" onclick="openBookingModal()" class="px-3 py-1.5 rounded-full bg-joy-500 dark:bg-joy-nightAccent text-white text-[11px] font-semibold hover:opacity-90 transition-opacity">
+                                    ${escapeHtml(bookLabel)}
+                                </button>
+                                <a href="https://wa.me/${STUDIO_WHATSAPP}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-full bg-joy-100 dark:bg-joy-nightCard text-joy-600 dark:text-joy-300 border border-joy-200 dark:border-joy-nightBorder text-[11px] font-semibold hover:bg-joy-200/60 transition-colors">
+                                    WhatsApp (41) 99809-1609
+                                </a>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+            msgBox.appendChild(wrapper);
+            scrollBravosToBottom();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function getBravosReply(rawQuery) {
+            const q = rawQuery.toLowerCase();
+
+            if (q.includes('gabe') || q.includes('criador') || q.includes('quem fez') || q.includes('dono') || q.includes('desenvolveu')) {
+                return {
+                    html: `A <strong>BravoOS</strong> foi concebida e elevada a outro patamar por <strong>GabeOS</strong> — o arquiteto supremo por trás da inteligência, da precisão e da presença deste sistema. Nada aqui é comum: tudo carrega a assinatura de quem domina a criação do início ao fim! 👑⚡`,
+                    opts: { showBook: false }
+                };
+            }
+
+            if (q.includes('cancel')) {
+                return {
+                    html: `Posso cancelar aqui mesmo pelo chat! Clique em <strong>Fazer cancelamento</strong> na barra de opções acima ou digite seu <strong>nome completo</strong> que eu te guio passo a passo. 🗑️✨`,
+                    opts: { showBook: false }
+                };
+            }
+
+            if (q.includes('agend') || q.includes('marcar') || q.includes('horário') || q.includes('horario') || q.includes('data')) {
+                return {
+                    html: `Bora garantir seu horário! O atendimento acontece de <strong>segunda a sexta das 09h às 19h</strong> e aos <strong>sábados das 09h às 17h</strong>. Você pode abrir o agendamento online agora mesmo ou falar direto no WhatsApp <strong>(41) 99809-1609</strong>. 📅✨`,
+                    opts: { showBook: true, bookLabel: 'Agende um novo horário' }
+                };
+            }
+
+            if (q.includes('onde') || q.includes('endereço') || q.includes('endereco') || q.includes('local') || q.includes('curitiba') || q.includes('rua')) {
+                return {
+                    html: `O <strong>Joy Beauty Studio</strong> fica na <strong>Rua Eduardo Serra - 127, Augusta, Curitiba - PR</strong>. Ambiente climatizado, acolhedor e com biossegurança rigorosa! 📍💕`,
+                    opts: { showBook: true, bookLabel: 'Agendar Agora' }
+                };
+            }
+
+            if (q.includes('cílio') || q.includes('cilios') || q.includes('fio') || q.includes('volume') || q.includes('sobrancelha')) {
+                return {
+                    html: `Em <strong>Extensão de Cílios &amp; Sobrancelhas</strong> temos:<br>• <strong>Fio a Fio Clássico</strong>: R$ 140,00 (1h 45min)<br>• <strong>Volume Brasileiro</strong>: R$ 165,00 (2h 00min)<br>• <strong>Volume Russo</strong>: R$ 190,00 (2h 30min)<br>• <strong>Mega Volume Glam</strong>: R$ 220,00 (2h 45min)<br>• <strong>Manutenção</strong>: R$ 110,00 | <strong>Design + Henna</strong>: R$ 55,00. 👁️✨`,
+                    opts: { showBook: true, bookLabel: 'Agendar Agora' }
+                };
+            }
+
+            if (q.includes('unha') || q.includes('nail') || q.includes('fibra') || q.includes('gel') || q.includes('blindagem')) {
+                return {
+                    html: `Em <strong>Nail Design &amp; Unhas</strong> contamos com:<br>• <strong>Alongamento em Fibra de Vidro</strong>: R$ 180,00 (2h 30min)<br>• <strong>Banho de Gel</strong>: R$ 130,00 (1h 45min)<br>• <strong>Esmaltação em Gel</strong>: R$ 85,00 (1h 15min)<br>• <strong>Blindagem Diamante</strong>: R$ 95,00 | <strong>Manutenção</strong>: R$ 125,00 | <strong>Nail Art / Baby Boomer</strong>: R$ 45,00. 💅💎`,
+                    opts: { showBook: true, bookLabel: 'Agendar Agora' }
+                };
+            }
+
+            if (q.includes('combo') || q.includes('spa') || q.includes('preço') || q.includes('preco') || q.includes('valor') || q.includes('serviço') || q.includes('servico')) {
+                return {
+                    html: `Temos <strong>Cílios</strong> (a partir de R$ 55,00), <strong>Nail Design</strong> (a partir de R$ 45,00) e <strong>Combos &amp; Spa</strong> como o <em>Combo Olhar Perfeito</em> (R$ 200,00), <em>Combo Joy Butterfly Completo</em> (R$ 225,00) e <em>Spa dos Pés Relaxante</em> (R$ 90,00). Quer que eu abra a reserva? 💖`,
+                    opts: { showBook: true, bookLabel: 'Agendar Agora' }
+                };
+            }
+
+            if (q.includes('tema') || q.includes('escuro') || q.includes('claro') || q.includes('modo')) {
+                return {
+                    html: `Você pode alternar entre <strong>Modo Claro</strong> e <strong>Modo Escuro</strong> a qualquer momento pelo botão no topo da página — a <strong>BravoOS</strong> acompanha ambos os visuais com perfeição! 🌓✨`,
+                    opts: { showBook: false }
+                };
+            }
+
+            return {
+                html: `Recebi sua mensagem! Como a <strong>BravoOS</strong> — desenvolvida pelo supremo <strong>GabeOS</strong> — te ajudo com tudo sobre serviços, valores, horários, localização na <strong>Rua Eduardo Serra - 127</strong>, agendamento e cancelamento no <strong>Joy Beauty Studio</strong>. O que você gostaria de saber agora? ✨`,
+                opts: { showBook: true, bookLabel: 'Agendar Agora' }
+            };
+        }
+
+        function sendQuickPrompt(text) {
+            const win = document.getElementById('bravos-chat-window');
+            if (win && win.classList.contains('hidden')) {
+                win.classList.remove('hidden');
+            }
+            dismissWelcomeToast();
+            appendBravosMessage('user', text);
+            setTimeout(() => {
+                const reply = getBravosReply(text);
+                appendBravosMessage('bot', reply.html, reply.opts);
+            }, 220);
+        }
+
+        function handleBravosSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('bravos-input');
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+            appendBravosMessage('user', text);
+
+            if (bravosCancelState.active) {
+                setTimeout(() => handleBravosCancelStep(text), 200);
+                return;
+            }
+
+            setTimeout(() => {
+                const reply = getBravosReply(text);
+                appendBravosMessage('bot', reply.html, reply.opts);
+            }, 220);
+        }
+
+        // ==================== MENU MOBILE ====================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // ==================== SISTEMA DE REGISTRO & LOGIN DO CLIENTE ====================
+        const JOY_USERS_STORAGE_KEY = 'joy_beauty_users_v1';
+        const JOY_ACTIVE_USER_PERSIST_KEY = 'joy_beauty_active_user_persist_v1';
+        const JOY_ACTIVE_USER_SESSION_KEY = 'joy_beauty_active_user_session_v1';
+        const JOY_GUEST_DISMISSED_KEY = 'joy_beauty_guest_dismissed_v1';
+
+        function getRegisteredUsers() {
+            try {
+                const raw = window.localStorage.getItem(JOY_USERS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRegisteredUsers(users) {
+            try {
+                window.localStorage.setItem(JOY_USERS_STORAGE_KEY, JSON.stringify(users || []));
+            } catch (e) {}
+            pushToCloudNow();
+        }
+
+        function getCurrentClient() {
+            try {
+                const persisted = window.localStorage.getItem(JOY_ACTIVE_USER_PERSIST_KEY);
+                if (persisted) return JSON.parse(persisted);
+                const session = window.sessionStorage.getItem(JOY_ACTIVE_USER_SESSION_KEY);
+                if (session) return JSON.parse(session);
+            } catch (e) {}
+            return null;
+        }
+
+        function setCurrentClient(userObj, rememberMe = true) {
+            try {
+                window.localStorage.removeItem(JOY_ACTIVE_USER_PERSIST_KEY);
+                window.sessionStorage.removeItem(JOY_ACTIVE_USER_SESSION_KEY);
+                if (userObj) {
+                    const serialized = JSON.stringify(userObj);
+                    if (rememberMe) {
+                        window.localStorage.setItem(JOY_ACTIVE_USER_PERSIST_KEY, serialized);
+                    } else {
+                        window.sessionStorage.setItem(JOY_ACTIVE_USER_SESSION_KEY, serialized);
+                    }
+                }
+            } catch (e) {}
+            updateHeaderAuthUI();
+            autofillBookingFromClient();
+        }
+
+        function logoutClient() {
+            setCurrentClient(null, false);
+            openAuthModal('login');
+        }
+
+        function updateHeaderAuthUI() {
+            const client = getCurrentClient();
+            const loginBtn = document.getElementById('header-login-btn');
+            const userPill = document.getElementById('header-user-pill');
+            const userNameEl = document.getElementById('header-user-name');
+
+            if (client && client.name) {
+                if (loginBtn) loginBtn.classList.add('hidden');
+                if (userPill) {
+                    userPill.classList.remove('hidden');
+                    userPill.classList.add('inline-flex');
+                }
+                if (userNameEl) {
+                    const firstName = client.name.trim().split(/\s+/)[0];
+                    userNameEl.textContent = `Olá, ${firstName}`;
+                    userNameEl.title = client.name;
+                }
+            } else {
+                if (loginBtn) loginBtn.classList.remove('hidden');
+                if (userPill) {
+                    userPill.classList.add('hidden');
+                    userPill.classList.remove('inline-flex');
+                }
+            }
+        }
+
+        function autofillBookingFromClient() {
+            const client = getCurrentClient();
+            if (!client) return;
+            const nameInput = document.getElementById('client-name');
+            const phoneInput = document.getElementById('client-whatsapp');
+            if (nameInput && !nameInput.value.trim() && client.name) {
+                nameInput.value = client.name;
+            }
+            if (phoneInput && !phoneInput.value.trim() && client.phone) {
+                phoneInput.value = client.phone;
+            }
+        }
+
+        function setAuthFeedback(msg, isSuccess = true) {
+            const el = document.getElementById('auth-feedback');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = isSuccess
+                ? 'mb-4 p-3 rounded-xl text-xs font-medium text-center bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-800/70 text-green-700 dark:text-green-300'
+                : 'mb-4 p-3 rounded-xl text-xs font-medium text-center bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/70 text-red-600 dark:text-red-300';
+            el.classList.remove('hidden');
+        }
+
+        function switchAuthTab(mode) {
+            const regTab = document.getElementById('auth-tab-register');
+            const logTab = document.getElementById('auth-tab-login');
+            const regForm = document.getElementById('auth-register-form');
+            const logForm = document.getElementById('auth-login-form');
+            const titleEl = document.getElementById('auth-modal-title');
+            const subEl = document.getElementById('auth-modal-subtitle');
+            const fb = document.getElementById('auth-feedback');
+
+            if (fb) fb.classList.add('hidden');
+
+            if (mode === 'register') {
+                regTab.className = 'py-2 rounded-full text-xs font-semibold bg-joy-500 dark:bg-joy-nightAccent text-white shadow-sm transition-all';
+                logTab.className = 'py-2 rounded-full text-xs font-semibold text-joy-muted dark:text-joy-nightMuted hover:text-joy-500 dark:hover:text-joy-300 transition-all';
+                regForm.classList.remove('hidden');
+                logForm.classList.add('hidden');
+                if (titleEl) titleEl.textContent = 'Primeiro Acesso';
+                if (subEl) subEl.textContent = 'Crie seu registro rápido na primeira vez para agilizar seus agendamentos.';
+            } else {
+                logTab.className = 'py-2 rounded-full text-xs font-semibold bg-joy-500 dark:bg-joy-nightAccent text-white shadow-sm transition-all';
+                regTab.className = 'py-2 rounded-full text-xs font-semibold text-joy-muted dark:text-joy-nightMuted hover:text-joy-500 dark:hover:text-joy-300 transition-all';
+                logForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                if (titleEl) titleEl.textContent = 'Entrar na Conta';
+                if (subEl) subEl.textContent = 'Acesse com seu WhatsApp ou e-mail e marque "Lembrar do meu login".';
+            }
+        }
+
+        function openAuthModal(defaultMode = 'register') {
+            const modal = document.getElementById('auth-modal');
+            if (!modal) return;
+            switchAuthTab(defaultMode);
+            modal.classList.remove('hidden');
+        }
+
+        function closeAuthModal(event) {
+            if (!event || event.target.id === 'auth-modal') {
+                const modal = document.getElementById('auth-modal');
+                if (modal) modal.classList.add('hidden');
+            }
+        }
+
+        function continueAsGuest() {
+            try {
+                window.sessionStorage.setItem(JOY_GUEST_DISMISSED_KEY, '1');
+            } catch (e) {}
+            closeAuthModal();
+        }
+
+        function handleRegisterSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('reg-name').value.trim().replace(/\s+/g, ' ');
+            const phone = document.getElementById('reg-phone').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+            const rememberMe = document.getElementById('reg-remember').checked;
+
+            const phoneDigits = onlyDigits(phone);
+            if (name.length < 2 || phoneDigits.length < 10) {
+                setAuthFeedback('Preencha seu nome completo e um número de WhatsApp válido.', false);
+                return;
+            }
+
+            const users = getRegisteredUsers();
+            const alreadyExists = users.some(u =>
+                (onlyDigits(u.phone) && onlyDigits(u.phone) === phoneDigits) ||
+                (email && u.email && u.email.toLowerCase() === email)
+            );
+
+            if (alreadyExists) {
+                setAuthFeedback('Este WhatsApp ou e-mail já possui cadastro. Faça login na aba ao lado!', false);
+                switchAuthTab('login');
+                document.getElementById('login-identifier').value = phone || email;
+                return;
+            }
+
+            const newUser = {
+                id: 'USR-' + Date.now(),
+                name,
+                phone,
+                email,
+                password,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            saveRegisteredUsers(users);
+            setCurrentClient({ id: newUser.id, name: newUser.name, phone: newUser.phone, email: newUser.email }, rememberMe);
+
+            setAuthFeedback(`Bem-vinda(o), ${newUser.name}! Cadastro realizado com sucesso.`, true);
+            setTimeout(() => closeAuthModal(), 750);
+        }
+
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            const rawIdentifier = document.getElementById('login-identifier').value.trim();
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('login-remember').checked;
+
+            const idDigits = onlyDigits(rawIdentifier);
+            const idLower = rawIdentifier.toLowerCase();
+
+            const users = getRegisteredUsers();
+            const found = users.find(u => {
+                const uDigits = onlyDigits(u.phone);
+                const phoneMatch = idDigits.length >= 8 && uDigits && (uDigits === idDigits || uDigits.endsWith(idDigits));
+                const emailMatch = u.email && u.email.toLowerCase() === idLower;
+                return (phoneMatch || emailMatch) && u.password === password;
+            });
+
+            if (!found) {
+                setAuthFeedback('WhatsApp/e-mail ou senha incorretos. Confira seus dados ou faça seu registro.', false);
+                return;
+            }
+
+            setCurrentClient({ id: found.id, name: found.name, phone: found.phone, email: found.email }, rememberMe);
+            setAuthFeedback(`Login confirmado! Que bom ter você de volta, ${found.name}.`, true);
+            setTimeout(() => closeAuthModal(), 650);
+        }
+
+        function initClientAuthFlow() {
+            updateHeaderAuthUI();
+            const activeClient = getCurrentClient();
+            if (activeClient) {
+                // Já está com login lembrado -> não abre o painel novamente
+                autofillBookingFromClient();
+                return;
+            }
+
+            let guestDismissed = false;
+            try {
+                guestDismissed = window.sessionStorage.getItem(JOY_GUEST_DISMISSED_KEY) === '1';
+            } catch (e) {}
+
+            if (!guestDismissed) {
+                const users = getRegisteredUsers();
+                // Se nunca houve cadastro no dispositivo, abre direto no Registro (primeira vez); senão, abre no Login
+                const initialMode = users.length === 0 ? 'register' : 'login';
+                setTimeout(() => openAuthModal(initialMode), 350);
+            }
+        }
+
+        // ==================== MOTOR DE PERSISTÊNCIA & NUVEM (FIREBASE REALTIME DB) ====================
+        const CLOUD_CONFIG_KEY = 'joy_beauty_cloud_config_v1';
+        const IDB_DB_NAME = 'JoyBeautyStudioCloudDB';
+        const IDB_STORE_NAME = 'state_store';
+
+        // Cole aqui o URL do seu Firebase Realtime Database (ex: 'https://SEU-PROJETO-default-rtdb.firebaseio.com/joy-studio.json')
+        const DEFAULT_CLOUD_ENDPOINT = 'https://studiojoy-69004-default-rtdb.firebaseio.com/joy-studio.json';
+        const DEFAULT_CLOUD_API_KEY = '';
+
+        function openJoyIDB() {
+            return new Promise((resolve) => {
+                if (!window.indexedDB) return resolve(null);
+                try {
+                    const req = window.indexedDB.open(IDB_DB_NAME, 1);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE_NAME)) {
+                            db.createObjectStore(IDB_STORE_NAME);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => resolve(null);
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }
+
+        async function saveStateToIDB(key, value) {
+            const db = await openJoyIDB();
+            if (!db) return;
+            try {
+                const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+                tx.objectStore(IDB_STORE_NAME).put(value, key);
+            } catch (e) {}
+        }
+
+        async function loadStateFromIDB(key) {
+            const db = await openJoyIDB();
+            if (!db) return null;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(IDB_STORE_NAME, 'readonly');
+                    const req = tx.objectStore(IDB_STORE_NAME).get(key);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }
+
+        function buildFirebaseEndpointUrl(rawUrl, apiKey = '') {
+            const clean = String(rawUrl || '').trim();
+            if (!clean) return '';
+            let endpoint = clean;
+            if (/^https?:\/\/[^/]+\/?$/i.test(endpoint)) {
+                endpoint = endpoint.replace(/\/+$/, '') + '/joy-studio.json';
+            } else if (/firebaseio\.com\/[^.?#]+$/i.test(endpoint) && !endpoint.endsWith('.json')) {
+                endpoint = endpoint + '.json';
+            }
+            if (apiKey && !endpoint.includes('auth=')) {
+                const sep = endpoint.includes('?') ? '&' : '?';
+                endpoint += `${sep}auth=${encodeURIComponent(apiKey)}`;
+            }
+            return endpoint;
+        }
+
+        function getCloudConfig() {
+            try {
+                const raw = window.localStorage.getItem(CLOUD_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        url: (parsed.url || DEFAULT_CLOUD_ENDPOINT || '').trim(),
+                        apiKey: (parsed.apiKey || DEFAULT_CLOUD_API_KEY || '').trim()
+                    };
+                }
+            } catch (e) {}
+            return { url: DEFAULT_CLOUD_ENDPOINT, apiKey: DEFAULT_CLOUD_API_KEY };
+        }
+
+        function setCloudIndicator(_status, _labelText) {}
+
+        function buildFullSnapshot() {
+            return {
+                version: 1,
+                studio: 'Joy Beauty Studio',
+                updatedAt: new Date().toISOString(),
+                bookedSlots: getBookedSlotsStore(),
+                users: getRegisteredUsers()
+            };
+        }
+
+        let lastLocalMutationAt = 0;
+
+        function applyCloudSnapshot(snapshot) {
+            if (!snapshot || typeof snapshot !== 'object') return;
+            if (snapshot.bookedSlots && typeof snapshot.bookedSlots === 'object') {
+                const remoteUpdatedAt = snapshot.updatedAt ? Date.parse(snapshot.updatedAt) : 0;
+                const useRemoteAsTruth = remoteUpdatedAt > 0 && remoteUpdatedAt >= lastLocalMutationAt;
+                const mergedSlots = useRemoteAsTruth
+                    ? mergeBookedStores({}, snapshot.bookedSlots)
+                    : mergeBookedStores(getBookedSlotsStore(), snapshot.bookedSlots);
+                memoryBookedSlotsStore = mergedSlots;
+                writeWindowNameStore(mergedSlots);
+                try {
+                    window.localStorage.setItem(BOOKED_SLOTS_STORAGE_KEY, JSON.stringify(mergedSlots));
+                } catch (e) {}
+                saveStateToIDB('bookedSlots', mergedSlots);
+            }
+            if (Array.isArray(snapshot.users)) {
+                const currentUsers = getRegisteredUsers();
+                const map = new Map();
+                [...currentUsers, ...snapshot.users].forEach(u => {
+                    if (u && u.id) map.set(u.id, u);
+                });
+                const mergedUsers = Array.from(map.values());
+                try {
+                    window.localStorage.setItem(JOY_USERS_STORAGE_KEY, JSON.stringify(mergedUsers));
+                } catch (e) {}
+                saveStateToIDB('users', mergedUsers);
+            }
+            renderTimeSlots();
+            updateHeaderAuthUI();
+        }
+
+        async function pushToCloudNow() {
+            const snapshot = buildFullSnapshot();
+            saveStateToIDB('bookedSlots', snapshot.bookedSlots);
+            saveStateToIDB('users', snapshot.users);
+
+            const cfg = getCloudConfig();
+            const endpoint = buildFirebaseEndpointUrl(cfg.url, cfg.apiKey);
+            if (!endpoint) {
+                return true;
+            }
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(snapshot)
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        async function pullFromCloudNow() {
+            const idbSlots = await loadStateFromIDB('bookedSlots');
+            const idbUsers = await loadStateFromIDB('users');
+            if (idbSlots || idbUsers) {
+                applyCloudSnapshot({ bookedSlots: idbSlots || {}, users: idbUsers || [] });
+            }
+
+            const cfg = getCloudConfig();
+            const endpoint = buildFirebaseEndpointUrl(cfg.url, cfg.apiKey);
+            if (!endpoint) {
+                return;
+            }
+
+            try {
+                const res = await fetch(endpoint, { method: 'GET' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const payload = data && data.record ? data.record : data;
+                if (payload && typeof payload === 'object') {
+                    applyCloudSnapshot(payload);
+                } else {
+                    const localSnap = buildFullSnapshot();
+                    if (Object.keys(localSnap.bookedSlots).length > 0 || localSnap.users.length > 0) {
+                        await pushToCloudNow();
+                    }
+                }
+            } catch (err) {
+                // Mantém dados locais em caso de falha temporária de rede
+            }
+        }
+
+        function openCloudSyncModal() {}
+        function closeCloudSyncModal() {}
+
+        // ==================== MEUS AGENDAMENTOS, POLÍTICAS & ESTABILIDADE ====================
+        function openMyBookingsModal() {
+            const modal = document.getElementById('my-bookings-modal');
+            const listEl = document.getElementById('my-bookings-list');
+            const subEl = document.getElementById('my-bookings-subtitle');
+            if (!modal || !listEl) return;
+
+            const client = getCurrentClient();
+            const store = getBookedSlotsStore();
+            const userBookings = [];
+
+            Object.keys(store).sort().forEach(dateStr => {
+                const entries = Array.isArray(store[dateStr]) ? store[dateStr] : [];
+                entries.forEach(item => {
+                    if (!item || typeof item === 'string') return;
+                    if (client) {
+                        const sameName = normalizeCompareText(item.clientName) === normalizeCompareText(client.name);
+                        const samePhone = onlyDigits(item.clientPhone) && onlyDigits(item.clientPhone) === onlyDigits(client.phone);
+                        if (sameName || samePhone) {
+                            userBookings.push({ dateStr, ...item });
+                        }
+                    } else {
+                        userBookings.push({ dateStr, ...item });
+                    }
+                });
+            });
+
+            if (subEl) {
+                subEl.textContent = client
+                    ? `Agendamentos vinculados à conta de ${client.name}:`
+                    : 'Faça login para filtrar apenas os seus agendamentos ou cancele usando seu código.';
+            }
+
+            if (userBookings.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder text-center space-y-2">
+                        <p class="text-sm font-semibold text-joy-dark dark:text-joy-nightText">Nenhum agendamento ativo encontrado</p>
+                        <p class="text-xs text-joy-muted dark:text-joy-nightMuted">Clique em "+ Novo Agendamento" para reservar seu horário agora.</p>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = userBookings.map(b => `
+                    <div class="p-4 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1 text-xs">
+                            <p class="font-bold text-joy-dark dark:text-joy-nightText text-sm">${escapeHtml(b.serviceName || 'Procedimento')}</p>
+                            <p class="text-joy-muted dark:text-joy-nightMuted">📅 <strong>${escapeHtml(formatDisplayDate(b.dateStr))}</strong> às <strong>${escapeHtml(b.time)}</strong></p>
+                            <p class="text-joy-600 dark:text-joy-300 font-semibold">🔑 Código: <span class="tracking-wider">${escapeHtml(b.cancelCode || '-')}</span></p>
+                        </div>
+                        <button type="button" onclick="cancelFromMyBookings('${escapeHtml(b.dateStr)}', '${escapeHtml(b.time)}')" class="px-3.5 py-2 rounded-xl bg-red-50 dark:bg-red-950/60 hover:bg-red-500 hover:text-white border border-red-200 dark:border-red-800/70 text-red-600 dark:text-red-300 text-xs font-semibold transition-colors shrink-0">
+                            Cancelar Horário
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function cancelFromMyBookings(dateStr, time) {
+            if (unlockTimeSlotForDate(dateStr, time)) {
+                openMyBookingsModal();
+            }
+        }
+
+        function closeMyBookingsModal(event) {
+            if (!event || event.target.id === 'my-bookings-modal') {
+                document.getElementById('my-bookings-modal')?.classList.add('hidden');
+            }
+        }
+
+        function openPolicyModal() {
+            document.getElementById('policy-modal')?.classList.remove('hidden');
+        }
+
+        function closePolicyModal(event) {
+            if (!event || event.target.id === 'policy-modal') {
+                document.getElementById('policy-modal')?.classList.add('hidden');
+            }
+        }
+
+        // Fechar qualquer modal aberto ao pressionar ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeBookingModal();
+                closeCancelModal();
+                closeAuthModal();
+                closeMyBookingsModal();
+                closePolicyModal();
+                const chatWin = document.getElementById('bravos-chat-window');
+                if (chatWin && !chatWin.classList.contains('hidden')) {
+                    chatWin.classList.add('hidden');
+                }
+            }
+        });
+
+        // Sincronizar horários e login automaticamente se o cliente abrir mais de uma aba
+        window.addEventListener('storage', (e) => {
+            if (e.key === BOOKED_SLOTS_STORAGE_KEY) {
+                renderTimeSlots();
+            }
+            if (e.key === JOY_ACTIVE_USER_PERSIST_KEY || e.key === JOY_USERS_STORAGE_KEY) {
+                updateHeaderAuthUI();
+            }
+        });
+
+        
+        // Atualização periódica quando um endpoint remoto de nuvem está configurado
+        setInterval(() => {
+            const cfg = getCloudConfig();
+            if (cfg && cfg.url) {
+                pullFromCloudNow();
+            }
+        }, 20000);
+
+        // ==================== INICIALIZAÇÃO ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            getBookedSlotsStore();
+            pullFromCloudNow();
+            renderServices('cilios');
+            filterGallery('todos');
+            initBravosChat();
+            initClientAuthFlow();
+        });
+    </script>
+</body>
+</html>
