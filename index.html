@@ -252,7 +252,25 @@
 
                 <!-- Botão Alternar Tema + Perfil Cliente + CTA Desktop & Menu Mobile -->
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Badge/Botão Área do Cliente -->
+                    <!-- Indicador Público de Administradores Online -->
+                    <div id="admin-online-badge" onclick="toggleAdminOnlinePopover()" title="Clique para ver detalhes dos administradores online" class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white/95 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder shadow-sm hover:border-joy-400 transition-colors relative">
+                        <span id="admin-online-dot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+                        <span class="text-[11px] font-semibold text-joy-dark dark:text-joy-nightText whitespace-nowrap">
+                            <span id="admin-online-count">0</span> <span class="hidden lg:inline">Adm</span> Online
+                        </span>
+                        <!-- Popover com nomes dos adms online -->
+                        <div id="admin-online-popover" onclick="event.stopPropagation()" class="hidden absolute right-0 top-full mt-2 w-64 rounded-2xl bg-white dark:bg-joy-nightCard border border-joy-200 dark:border-joy-nightBorder shadow-xl p-3.5 z-50 text-left">
+                            <div class="flex items-center justify-between border-b border-joy-100 dark:border-joy-nightBorder pb-2 mb-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-joy-500 dark:text-joy-300">Administradores Online</span>
+                                <span id="admin-online-popover-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-joy-100 dark:bg-joy-nightElevated text-joy-600 dark:text-joy-300">0</span>
+                            </div>
+                            <div id="admin-online-names-list" class="space-y-1.5 text-xs text-joy-dark dark:text-joy-nightText">
+                                <p class="text-joy-muted dark:text-joy-nightMuted italic">Nenhum administrador online no momento.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Badge/Botão Área do Cliente & Admin -->
                     <div id="header-auth-area" class="flex items-center gap-1.5">
                         <button type="button" id="header-login-btn" onclick="openAuthModal('login')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-joy-nightElevated hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-600 dark:text-joy-300 border border-joy-200 dark:border-joy-nightBorder text-xs font-semibold shadow-sm transition-colors">
                             <i class="fa-regular fa-user"></i>
@@ -262,6 +280,10 @@
                             <span class="w-2 h-2 rounded-full bg-green-500"></span>
                             <button type="button" onclick="openMyBookingsModal()" title="Ver meus agendamentos" class="text-xs font-semibold text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 max-w-[90px] sm:max-w-[125px] truncate">
                                 <span id="header-user-name">Cliente</span>
+                            </button>
+                            <button type="button" id="header-admin-panel-btn" onclick="openAdminPanelModal()" title="Painel Administrativo" class="hidden px-2.5 py-1 rounded-full bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent text-white text-[10px] font-bold tracking-wide transition-colors items-center gap-1">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>Painel</span>
                             </button>
                             <button type="button" onclick="openMyBookingsModal()" title="Meus Agendamentos" class="px-2 py-1 rounded-full bg-joy-500/10 dark:bg-joy-300/10 hover:bg-joy-500 hover:text-white text-[10px] font-semibold text-joy-600 dark:text-joy-300 transition-colors">
                                 <i class="fa-regular fa-calendar"></i>
@@ -732,11 +754,24 @@
                         </li>
                         <li class="flex items-center gap-2.5">
                             <i class="fa-regular fa-envelope text-joy-500 dark:text-joy-300"></i>
-                            <span>contato:studiojoyb@gmail.com</span>
+                            <span>contato@joybeautystudio.com.br</span>
                         </li>
                     </ul>
                 </div>
 
+            </div>
+
+            <!-- Status Público de Administradores Online -->
+            <div class="mt-8 p-4 rounded-2xl bg-white/90 dark:bg-joy-nightElevated/90 border border-joy-200/80 dark:border-joy-nightBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-center gap-2.5">
+                    <span id="footer-admin-dot" class="w-2.5 h-2.5 rounded-full bg-gray-400 shrink-0"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-joy-dark dark:text-joy-nightText">
+                        Administradores Online (<span id="footer-admin-count">0</span>):
+                    </span>
+                </div>
+                <div id="footer-admin-names" class="flex flex-wrap items-center gap-2 text-xs text-joy-muted dark:text-joy-nightMuted">
+                    <span>Nenhum administrador online no momento</span>
+                </div>
             </div>
 
             <!-- Copyright & Políticas -->
@@ -1210,6 +1245,74 @@
             <!-- Feedback de Cancelamento -->
             <div id="cancel-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs font-medium text-center"></div>
 
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PAINEL ADMINISTRATIVO (2 CONTAS ADMIN) ==================== -->
+    <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden bg-joy-dark/80 dark:bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeAdminPanelModal(event)">
+        <div class="bg-white dark:bg-joy-nightCard rounded-[2rem] max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-joy-100 dark:border-joy-nightBorder relative my-8 transition-colors" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeAdminPanelModal()" aria-label="Fechar painel admin" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-joy-50 dark:bg-joy-nightElevated hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-dark dark:text-joy-nightText flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-joy-200/70 dark:border-joy-nightBorder pb-4 mb-5 pr-10">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-joy-500 dark:text-joy-300">
+                        <i class="fa-solid fa-shield-halved"></i> Administração Joy Beauty Studio
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-joy-dark dark:text-joy-nightText mt-0.5">Gerenciamento &amp; Histórico Geral</h3>
+                    <p id="admin-panel-logged-as" class="text-xs text-joy-muted dark:text-joy-nightMuted mt-0.5">Conectado como Administrador</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="refreshAdminPanelData()" class="px-3.5 py-2 rounded-xl bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-200 text-joy-600 dark:text-joy-300 text-xs font-semibold transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>Atualizar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resumo Rápido -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                <div class="p-3.5 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder">
+                    <span class="block text-[11px] text-joy-muted dark:text-joy-nightMuted">Total no Histórico</span>
+                    <strong id="admin-stat-total" class="font-serif text-2xl font-bold text-joy-dark dark:text-joy-nightText">0</strong>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder">
+                    <span class="block text-[11px] text-joy-muted dark:text-joy-nightMuted">Próximos / Hoje</span>
+                    <strong id="admin-stat-upcoming" class="font-serif text-2xl font-bold text-joy-500 dark:text-joy-300">0</strong>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder">
+                    <span class="block text-[11px] text-joy-muted dark:text-joy-nightMuted">Datas Passadas</span>
+                    <strong id="admin-stat-past" class="font-serif text-2xl font-bold text-joy-muted dark:text-joy-nightMuted">0</strong>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder">
+                    <span class="block text-[11px] text-joy-muted dark:text-joy-nightMuted">Admins Online</span>
+                    <strong id="admin-stat-online" class="font-serif text-2xl font-bold text-green-600 dark:text-green-400">0</strong>
+                </div>
+            </div>
+
+            <!-- Filtros e Busca -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <input type="text" id="admin-search-input" oninput="renderAdminBookingsList()" placeholder="Buscar por nome, telefone, serviço ou código..." class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-xs sm:text-sm text-joy-dark dark:text-joy-nightText focus:outline-none focus:border-joy-500">
+                <div class="flex gap-2">
+                    <input type="date" id="admin-filter-date" onchange="renderAdminBookingsList()" class="flex-1 px-3 py-2.5 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-xs text-joy-dark dark:text-joy-nightText focus:outline-none focus:border-joy-500">
+                    <button type="button" onclick="clearAdminFilters()" title="Limpar filtros" class="px-3 py-2.5 rounded-xl bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-200 text-joy-600 dark:text-joy-300 text-xs font-semibold">
+                        Limpar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Abas de Visualização -->
+            <div class="flex flex-wrap gap-2 mb-4">
+                <button type="button" id="admin-tab-all" onclick="setAdminFilterTab('all')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-joy-500 dark:bg-joy-nightAccent text-white">Todos</button>
+                <button type="button" id="admin-tab-upcoming" onclick="setAdminFilterTab('upcoming')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-joy-100 dark:bg-joy-nightElevated text-joy-dark dark:text-joy-nightText">Ativos / Futuros</button>
+                <button type="button" id="admin-tab-past" onclick="setAdminFilterTab('past')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-joy-100 dark:bg-joy-nightElevated text-joy-dark dark:text-joy-nightText">Histórico Passado</button>
+            </div>
+
+            <!-- Lista de Agendamentos -->
+            <div id="admin-bookings-list" class="space-y-2.5 max-h-[52vh] overflow-y-auto pr-1">
+                <!-- Preenchido via JS -->
+            </div>
         </div>
     </div>
 
@@ -1692,11 +1795,28 @@
 
         function generateCancelCode() {
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let code = '';
-            for (let i = 0; i < 4; i++) {
-                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            const store = getBookedSlotsStore();
+            const existingCodes = new Set();
+            Object.values(store).forEach(entries => {
+                if (Array.isArray(entries)) {
+                    entries.forEach(item => {
+                        if (item && typeof item === 'object' && item.cancelCode) {
+                            existingCodes.add(String(item.cancelCode).trim().toUpperCase());
+                        }
+                    });
+                }
+            });
+            for (let attempt = 0; attempt < 50; attempt++) {
+                let code = '';
+                for (let i = 0; i < 4; i++) {
+                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                const candidate = `JOY-${code}`;
+                if (!existingCodes.has(candidate)) {
+                    return candidate;
+                }
             }
-            return `JOY-${code}`;
+            return `JOY-${Date.now().toString(36).slice(-4).toUpperCase()}`;
         }
 
         function lockTimeSlotForDate(dateStr, time, bookingMeta = {}) {
@@ -2376,7 +2496,12 @@
         }
 
         function logoutClient() {
+            const current = getCurrentClient();
+            const admEmail = isAdminUser(current) ? current.email : null;
             setCurrentClient(null, false);
+            if (admEmail) {
+                syncAdminPresenceHeartbeat(admEmail);
+            }
             openAuthModal('login');
         }
 
@@ -2386,6 +2511,7 @@
             const userPill = document.getElementById('header-user-pill');
             const userNameEl = document.getElementById('header-user-name');
 
+            const adminBtn = document.getElementById('header-admin-panel-btn');
             if (client && client.name) {
                 if (loginBtn) loginBtn.classList.add('hidden');
                 if (userPill) {
@@ -2394,14 +2520,27 @@
                 }
                 if (userNameEl) {
                     const firstName = client.name.trim().split(/\s+/)[0];
-                    userNameEl.textContent = `Olá, ${firstName}`;
+                    userNameEl.textContent = isAdminUser(client) ? `Adm: ${firstName}` : `Olá, ${firstName}`;
                     userNameEl.title = client.name;
+                }
+                if (adminBtn) {
+                    if (isAdminUser(client)) {
+                        adminBtn.classList.remove('hidden');
+                        adminBtn.classList.add('inline-flex');
+                    } else {
+                        adminBtn.classList.add('hidden');
+                        adminBtn.classList.remove('inline-flex');
+                    }
                 }
             } else {
                 if (loginBtn) loginBtn.classList.remove('hidden');
                 if (userPill) {
                     userPill.classList.add('hidden');
                     userPill.classList.remove('inline-flex');
+                }
+                if (adminBtn) {
+                    adminBtn.classList.add('hidden');
+                    adminBtn.classList.remove('inline-flex');
                 }
             }
         }
@@ -2522,6 +2661,328 @@
             setTimeout(() => closeAuthModal(), 750);
         }
 
+        // ==================== CONTAS ADMIN & PRESENÇA ONLINE ====================
+        const ADMIN_ACCOUNTS = [
+            {
+                id: 'ADM-1',
+                email: 'studiojoyb@gmail.com',
+                password: 'adminjoyb12',
+                name: 'Joy (Admin Studio)',
+                role: 'admin'
+            },
+            {
+                id: 'ADM-2',
+                email: 'gamerquiks@gmail.com',
+                password: 'adminjoyb13',
+                name: 'Gabriel (Admin GabeOS)',
+                role: 'admin'
+            }
+        ];
+
+        const ADMIN_PRESENCE_TTL_MS = 90000; // 90s para considerar online ativo
+        let adminOnlineMap = {};
+        let currentAdminFilterTab = 'all';
+
+        function isAdminUser(userObj) {
+            if (!userObj) return false;
+            if (userObj.role === 'admin' || userObj.isAdmin) return true;
+            const em = String(userObj.email || '').trim().toLowerCase();
+            return ADMIN_ACCOUNTS.some(a => a.email === em);
+        }
+
+        function getActiveOnlineAdminsList() {
+            const now = Date.now();
+            const list = [];
+            Object.values(adminOnlineMap || {}).forEach(entry => {
+                if (!entry || !entry.email) return;
+                const lastSeen = Number(entry.lastSeen || 0);
+                if (now - lastSeen <= ADMIN_PRESENCE_TTL_MS) {
+                    list.push(entry);
+                }
+            });
+            return list;
+        }
+
+        function updateAdminOnlineUI() {
+            const onlineAdmins = getActiveOnlineAdminsList();
+            const count = onlineAdmins.length;
+
+            // Header badge
+            const countEl = document.getElementById('admin-online-count');
+            const dotEl = document.getElementById('admin-online-dot');
+            const popCountEl = document.getElementById('admin-online-popover-count');
+            const popListEl = document.getElementById('admin-online-names-list');
+
+            if (countEl) countEl.textContent = String(count);
+            if (popCountEl) popCountEl.textContent = String(count);
+            if (dotEl) {
+                dotEl.className = count > 0
+                    ? 'w-2 h-2 rounded-full bg-green-500 animate-pulse'
+                    : 'w-2 h-2 rounded-full bg-gray-400';
+            }
+
+            if (popListEl) {
+                if (count === 0) {
+                    popListEl.innerHTML = `<p class="text-joy-muted dark:text-joy-nightMuted italic">Nenhum administrador online no momento.</p>`;
+                } else {
+                    popListEl.innerHTML = onlineAdmins.map(adm => `
+                        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/60 dark:border-joy-nightBorder">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-2 h-2 rounded-full bg-green-500 shrink-0"></span>
+                                <span class="font-semibold truncate">${escapeHtml(adm.name || adm.email)}</span>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase text-green-600 dark:text-green-400 shrink-0">Online</span>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // Footer bar
+            const fDot = document.getElementById('footer-admin-dot');
+            const fCount = document.getElementById('footer-admin-count');
+            const fNames = document.getElementById('footer-admin-names');
+            if (fCount) fCount.textContent = String(count);
+            if (fDot) {
+                fDot.className = count > 0
+                    ? 'w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse shrink-0'
+                    : 'w-2.5 h-2.5 rounded-full bg-gray-400 shrink-0';
+            }
+            if (fNames) {
+                if (count === 0) {
+                    fNames.innerHTML = `<span>Nenhum administrador online no momento</span>`;
+                } else {
+                    fNames.innerHTML = onlineAdmins.map(adm => `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 dark:bg-green-950/50 border border-green-200 dark:border-green-800/70 text-green-700 dark:text-green-300 font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                            ${escapeHtml(adm.name || adm.email)}
+                        </span>
+                    `).join('');
+                }
+            }
+
+            // Admin panel stat if open
+            const statOnline = document.getElementById('admin-stat-online');
+            if (statOnline) statOnline.textContent = String(count);
+        }
+
+        function toggleAdminOnlinePopover() {
+            const pop = document.getElementById('admin-online-popover');
+            if (pop) pop.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const badge = document.getElementById('admin-online-badge');
+            const pop = document.getElementById('admin-online-popover');
+            if (badge && pop && !badge.contains(e.target)) {
+                pop.classList.add('hidden');
+            }
+        });
+
+        async function syncAdminPresenceHeartbeat(forceRemoveEmail = null) {
+            const client = getCurrentClient();
+            const isAdm = isAdminUser(client);
+            const now = Date.now();
+
+            // Limpa entradas expiradas localmente
+            Object.keys(adminOnlineMap).forEach(k => {
+                if (!adminOnlineMap[k] || (now - Number(adminOnlineMap[k].lastSeen || 0) > ADMIN_PRESENCE_TTL_MS)) {
+                    delete adminOnlineMap[k];
+                }
+            });
+
+            if (forceRemoveEmail) {
+                const key = forceRemoveEmail.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                delete adminOnlineMap[key];
+            }
+
+            if (isAdm && client && client.email) {
+                const key = client.email.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                adminOnlineMap[key] = {
+                    email: client.email.toLowerCase(),
+                    name: client.name,
+                    lastSeen: now
+                };
+            }
+
+            updateAdminOnlineUI();
+
+            // Sincroniza presença no Firebase Realtime Database em nó dedicado (adminPresence)
+            const cfg = getCloudConfig();
+            const baseEndpoint = buildFirebaseEndpointUrl(cfg.url, cfg.apiKey);
+            if (!baseEndpoint) return;
+
+            const presenceUrl = baseEndpoint.replace(/\/joy-studio\.json(\?.*)?$/i, '/joy-studio-admins.json$1');
+            try {
+                if (forceRemoveEmail) {
+                    const key = forceRemoveEmail.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                    const itemUrl = baseEndpoint.replace(/\/joy-studio\.json(\?.*)?$/i, `/joy-studio-admins/${key}.json$1`);
+                    await fetch(itemUrl, { method: 'DELETE' });
+                }
+
+                if (isAdm && client && client.email) {
+                    const key = client.email.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                    const itemUrl = baseEndpoint.replace(/\/joy-studio\.json(\?.*)?$/i, `/joy-studio-admins/${key}.json$1`);
+                    await fetch(itemUrl, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(adminOnlineMap[key])
+                    });
+                }
+
+                const res = await fetch(presenceUrl, { method: 'GET' });
+                if (res.ok) {
+                    const remotePresence = await res.json();
+                    if (remotePresence && typeof remotePresence === 'object') {
+                        const freshMap = {};
+                        const checkNow = Date.now();
+                        Object.entries(remotePresence).forEach(([k, val]) => {
+                            if (val && val.email && (checkNow - Number(val.lastSeen || 0) <= ADMIN_PRESENCE_TTL_MS)) {
+                                freshMap[k] = val;
+                            }
+                        });
+                        adminOnlineMap = freshMap;
+                        updateAdminOnlineUI();
+                    }
+                }
+            } catch (err) {}
+        }
+
+        function openAdminPanelModal() {
+            const client = getCurrentClient();
+            if (!isAdminUser(client)) {
+                openAuthModal('login');
+                return;
+            }
+            const modal = document.getElementById('admin-panel-modal');
+            const loggedAsEl = document.getElementById('admin-panel-logged-as');
+            if (loggedAsEl) {
+                loggedAsEl.textContent = `Conectado como ${client.name} (${client.email})`;
+            }
+            if (modal) modal.classList.remove('hidden');
+            refreshAdminPanelData();
+        }
+
+        function closeAdminPanelModal(event) {
+            if (!event || event.target.id === 'admin-panel-modal') {
+                document.getElementById('admin-panel-modal')?.classList.add('hidden');
+            }
+        }
+
+        async function refreshAdminPanelData() {
+            await pullFromCloudNow();
+            await syncAdminPresenceHeartbeat();
+            renderAdminBookingsList();
+        }
+
+        function setAdminFilterTab(tab) {
+            currentAdminFilterTab = tab;
+            ['all', 'upcoming', 'past'].forEach(t => {
+                const btn = document.getElementById(`admin-tab-${t}`);
+                if (!btn) return;
+                btn.className = t === tab
+                    ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-joy-500 dark:bg-joy-nightAccent text-white'
+                    : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-joy-100 dark:bg-joy-nightElevated text-joy-dark dark:text-joy-nightText';
+            });
+            renderAdminBookingsList();
+        }
+
+        function clearAdminFilters() {
+            const s = document.getElementById('admin-search-input');
+            const d = document.getElementById('admin-filter-date');
+            if (s) s.value = '';
+            if (d) d.value = '';
+            setAdminFilterTab('all');
+        }
+
+        function renderAdminBookingsList() {
+            const listEl = document.getElementById('admin-bookings-list');
+            if (!listEl) return;
+
+            const store = getBookedSlotsStore();
+            const todayStr = getLocalISODate();
+            const allItems = [];
+
+            Object.keys(store).sort().forEach(dateStr => {
+                const entries = Array.isArray(store[dateStr]) ? store[dateStr] : [];
+                entries.forEach(item => {
+                    if (!item || typeof item === 'string') return;
+                    allItems.push({
+                        dateStr,
+                        isPast: dateStr < todayStr,
+                        ...item
+                    });
+                });
+            });
+
+            const upcomingCount = allItems.filter(i => !i.isPast).length;
+            const pastCount = allItems.filter(i => i.isPast).length;
+
+            const statTotal = document.getElementById('admin-stat-total');
+            const statUpcoming = document.getElementById('admin-stat-upcoming');
+            const statPast = document.getElementById('admin-stat-past');
+            const statOnline = document.getElementById('admin-stat-online');
+            if (statTotal) statTotal.textContent = String(allItems.length);
+            if (statUpcoming) statUpcoming.textContent = String(upcomingCount);
+            if (statPast) statPast.textContent = String(pastCount);
+            if (statOnline) statOnline.textContent = String(getActiveOnlineAdminsList().length);
+
+            const searchVal = normalizeCompareText(document.getElementById('admin-search-input')?.value || '');
+            const dateFilter = document.getElementById('admin-filter-date')?.value || '';
+
+            const filtered = allItems.filter(item => {
+                if (currentAdminFilterTab === 'upcoming' && item.isPast) return false;
+                if (currentAdminFilterTab === 'past' && !item.isPast) return false;
+                if (dateFilter && item.dateStr !== dateFilter) return false;
+                if (searchVal) {
+                    const hay = normalizeCompareText(
+                        `${item.clientName} ${item.clientPhone} ${item.serviceName} ${item.cancelCode} ${formatDisplayDate(item.dateStr)} ${item.time}`
+                    );
+                    if (!hay.includes(searchVal)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/70 dark:border-joy-nightBorder text-center text-xs text-joy-muted dark:text-joy-nightMuted">
+                        Nenhum agendamento encontrado para os filtros atuais.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(b => `
+                <div class="p-4 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border ${b.isPast ? 'border-joy-200/50 dark:border-joy-nightBorder/60 opacity-85' : 'border-joy-300/80 dark:border-joy-nightBorder'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1 text-xs">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-sm text-joy-dark dark:text-joy-nightText">${escapeHtml(b.clientName || 'Sem nome')}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${b.isPast ? 'bg-gray-200 dark:bg-gray-800 text-gray-600 dark:text-gray-300' : 'bg-green-100 dark:bg-green-950/70 text-green-700 dark:text-green-300'}">
+                                ${b.isPast ? 'Histórico' : 'Ativo'}
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full bg-joy-200/70 dark:bg-joy-nightCard text-joy-600 dark:text-joy-300 font-bold text-[10px]">
+                                ${escapeHtml(b.cancelCode || 'SEM-CÓDIGO')}
+                            </span>
+                        </div>
+                        <p class="text-joy-dark dark:text-joy-nightText font-medium">💅 ${escapeHtml(b.serviceName || 'Procedimento')}</p>
+                        <p class="text-joy-muted dark:text-joy-nightMuted">
+                            📅 <strong>${escapeHtml(formatDisplayDate(b.dateStr))}</strong> às <strong>${escapeHtml(b.time)}</strong> • 📱 ${escapeHtml(b.clientPhone || 'Não informado')}
+                        </p>
+                    </div>
+                    <button type="button" onclick="adminForceCancelBooking('${escapeHtml(b.dateStr)}', '${escapeHtml(b.time)}')" class="px-3.5 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-semibold shadow-sm transition-colors shrink-0 flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Cancelar / Remover</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function adminForceCancelBooking(dateStr, time) {
+            if (!isAdminUser(getCurrentClient())) return;
+            if (unlockTimeSlotForDate(dateStr, time)) {
+                renderAdminBookingsList();
+            }
+        }
+
         function handleLoginSubmit(event) {
             event.preventDefault();
             const rawIdentifier = document.getElementById('login-identifier').value.trim();
@@ -2531,6 +2992,29 @@
             const idDigits = onlyDigits(rawIdentifier);
             const idLower = rawIdentifier.toLowerCase();
 
+            // 1. Verifica primeiro se é uma das contas Administrativas
+            const foundAdmin = ADMIN_ACCOUNTS.find(
+                adm => adm.email.toLowerCase() === idLower && adm.password === password
+            );
+
+            if (foundAdmin) {
+                setCurrentClient({
+                    id: foundAdmin.id,
+                    name: foundAdmin.name,
+                    phone: '(41) 99809-1609',
+                    email: foundAdmin.email,
+                    role: 'admin'
+                }, rememberMe);
+                syncAdminPresenceHeartbeat();
+                setAuthFeedback(`Acesso Administrativo confirmado! Bem-vindo(a), ${foundAdmin.name}.`, true);
+                setTimeout(() => {
+                    closeAuthModal();
+                    openAdminPanelModal();
+                }, 650);
+                return;
+            }
+
+            // 2. Caso contrário, verifica nas contas de clientes
             const users = getRegisteredUsers();
             const found = users.find(u => {
                 const uDigits = onlyDigits(u.phone);
@@ -2845,6 +3329,7 @@
                 closeAuthModal();
                 closeMyBookingsModal();
                 closePolicyModal();
+                closeAdminPanelModal();
                 const chatWin = document.getElementById('bravos-chat-window');
                 if (chatWin && !chatWin.classList.contains('hidden')) {
                     chatWin.classList.add('hidden');
@@ -2868,6 +3353,7 @@
             const cfg = getCloudConfig();
             if (cfg && cfg.url) {
                 pullFromCloudNow();
+                syncAdminPresenceHeartbeat();
             }
         }, 20000);
 
@@ -2879,6 +3365,7 @@
             filterGallery('todos');
             initBravosChat();
             initClientAuthFlow();
+            syncAdminPresenceHeartbeat();
         });
     </script>
 </body>
