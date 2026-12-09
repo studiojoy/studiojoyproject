@@ -1322,10 +1322,86 @@
         const STUDIO_WHATSAPP = "5541998091609";
 
         // ==================== ALTERNÂNCIA DE TEMA CLARO / ESCURO ====================
+        // ==================== SISTEMA GLOBAL DE INFOBOX ====================
+        function showJoyInfoBox(title, message, type = 'info', duration = 4500) {
+            const container = document.getElementById('joy-infobox-container');
+            if (!container) return;
+
+            const themes = {
+                success: {
+                    border: 'border-emerald-300 dark:border-emerald-700/80',
+                    iconBg: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300',
+                    bar: 'bg-emerald-500',
+                    icon: 'fa-solid fa-circle-check'
+                },
+                error: {
+                    border: 'border-red-300 dark:border-red-700/80',
+                    iconBg: 'bg-red-500/15 text-red-600 dark:text-red-300',
+                    bar: 'bg-red-500',
+                    icon: 'fa-solid fa-circle-exclamation'
+                },
+                warning: {
+                    border: 'border-amber-300 dark:border-amber-700/80',
+                    iconBg: 'bg-amber-500/15 text-amber-600 dark:text-amber-300',
+                    bar: 'bg-amber-500',
+                    icon: 'fa-solid fa-triangle-exclamation'
+                },
+                info: {
+                    border: 'border-joy-300 dark:border-joy-nightBorder',
+                    iconBg: 'bg-joy-500/15 text-joy-600 dark:text-joy-300',
+                    bar: 'bg-joy-500 dark:bg-joy-nightAccent',
+                    icon: 'fa-solid fa-sparkles'
+                }
+            };
+
+            const cfg = themes[type] || themes.info;
+            const toast = document.createElement('div');
+            toast.className = `joy-infobox-enter pointer-events-auto relative overflow-hidden rounded-2xl bg-white/95 dark:bg-joy-nightCard/95 backdrop-blur-md border ${cfg.border} shadow-xl p-3.5 pr-9 text-left transition-all`;
+
+            toast.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-xl ${cfg.iconBg} flex items-center justify-center shrink-0 mt-0.5 text-sm">
+                        <i class="${cfg.icon}"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-joy-dark dark:text-joy-nightText leading-snug">${escapeHtml(title)}</p>
+                        <p class="text-[11px] text-joy-muted dark:text-joy-nightMuted mt-0.5 leading-relaxed">${escapeHtml(message)}</p>
+                    </div>
+                </div>
+                <button type="button" aria-label="Fechar aviso" class="absolute top-2.5 right-2.5 w-6 h-6 rounded-lg text-joy-muted hover:text-joy-dark dark:text-joy-nightMuted dark:hover:text-white flex items-center justify-center text-xs transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="absolute bottom-0 left-0 h-0.5 ${cfg.bar}" style="animation: joyInfoProgress ${duration}ms linear forwards;"></div>
+            `;
+
+            const closeToast = () => {
+                if (toast.dataset.closing === '1') return;
+                toast.dataset.closing = '1';
+                toast.classList.remove('joy-infobox-enter');
+                toast.classList.add('joy-infobox-exit');
+                setTimeout(() => toast.remove(), 230);
+            };
+
+            toast.querySelector('button')?.addEventListener('click', closeToast);
+            container.appendChild(toast);
+
+            while (container.children.length > 4) {
+                container.firstElementChild?.remove();
+            }
+
+            setTimeout(closeToast, duration);
+        }
+
         function toggleTheme() {
             const htmlEl = document.documentElement;
             const isDark = htmlEl.classList.toggle('dark');
             localStorage.setItem('joy-beauty-theme', isDark ? 'dark' : 'light');
+            showJoyInfoBox(
+                isDark ? 'Modo Escuro Ativado' : 'Modo Claro Ativado',
+                isDark ? 'Visual noturno aplicado em todo o Joy Beauty Studio.' : 'Visual claro aplicado em todo o Joy Beauty Studio.',
+                'info',
+                2600
+            );
         }
 
         // Base de Dados dos Serviços
@@ -1905,7 +1981,9 @@
             const inputCode = String(codeInput?.value || '').trim().toUpperCase();
 
             if (!inputName || !inputCode) {
-                setCancelFeedback('Preencha o nome e o código do agendamento para cancelar.', false);
+                const msg = 'Preencha o nome e o código do agendamento para cancelar.';
+                setCancelFeedback(msg, false);
+                showJoyInfoBox('Dados Incompletos', msg, 'warning');
                 return;
             }
 
@@ -1929,17 +2007,18 @@
                             }
                             if (nameInput) nameInput.value = '';
                             if (codeInput) codeInput.value = '';
-                            setCancelFeedback(
-                                `Agendamento de ${rawItem.clientName} (${formatDisplayDate(dateStr)} às ${cancelledTime}) cancelado! O horário já está disponível novamente para outros clientes.`,
-                                true
-                            );
+                            const successMsg = `Agendamento de ${rawItem.clientName} (${formatDisplayDate(dateStr)} às ${cancelledTime}) cancelado! O horário já está disponível novamente para outros clientes.`;
+                            setCancelFeedback(successMsg, true);
+                            showJoyInfoBox('Agendamento Cancelado', successMsg, 'success', 5500);
                             return;
                         }
                     }
                 }
             }
 
-            setCancelFeedback('Não encontramos nenhum agendamento com esse nome e código. Confira se ambos estão corretos.', false);
+            const notFoundMsg = 'Não encontramos nenhum agendamento com esse nome e código. Confira se ambos estão corretos.';
+            setCancelFeedback(notFoundMsg, false);
+            showJoyInfoBox('Agendamento Não Encontrado', notFoundMsg, 'error');
         }
 
         function showBookingError(msg) {
@@ -1998,7 +2077,9 @@
             const bookedTimes = getBookedTimesForDate(dateInput ? dateInput.value : '');
             if (bookedTimes.includes(time)) {
                 renderTimeSlots();
-                showBookingError(`O horário das ${time} já foi reservado neste dia. Escolha outro horário disponível.`);
+                const msg = `O horário das ${time} já foi reservado neste dia. Escolha outro horário disponível.`;
+                showBookingError(msg);
+                showJoyInfoBox('Horário Indisponível', msg, 'warning');
                 return;
             }
 
@@ -2008,6 +2089,7 @@
             btn.className = "time-slot-btn py-2 px-2 rounded-lg border border-joy-500 dark:border-joy-nightAccent bg-joy-500 dark:bg-joy-nightAccent text-xs font-semibold text-white shadow-sm transition-all";
             document.getElementById('selected-time').value = time;
             document.getElementById('booking-error').classList.add('hidden');
+            showJoyInfoBox('Horário Selecionado', `Você selecionou o horário das ${time}.`, 'info', 2200);
         }
 
         function maskPhone(input) {
@@ -2027,26 +2109,34 @@
 
             const selectedTime = document.getElementById('selected-time').value;
             if (!selectedTime) {
-                showBookingError('Por favor, selecione um horário disponível para continuar.');
+                const msg = 'Por favor, selecione um horário disponível para continuar.';
+                showBookingError(msg);
+                showJoyInfoBox('Selecione um Horário', msg, 'warning');
                 return;
             }
 
             const rawDate = document.getElementById('booking-date').value;
             const todayStr = getLocalISODate();
             if (!rawDate || rawDate < todayStr) {
-                showBookingError('Por favor, selecione uma data válida a partir de hoje.');
+                const msg = 'Por favor, selecione uma data válida a partir de hoje.';
+                showBookingError(msg);
+                showJoyInfoBox('Data Inválida', msg, 'error');
                 return;
             }
             const [chkY, chkM, chkD] = rawDate.split('-').map(Number);
             const pickedDayOfWeek = new Date(chkY, chkM - 1, chkD).getDay();
             if (pickedDayOfWeek === 0) {
-                showBookingError('Aos domingos o Joy Beauty Studio está fechado. Escolha de segunda a sábado.');
+                const msg = 'Aos domingos o Joy Beauty Studio está fechado. Escolha de segunda a sábado.';
+                showBookingError(msg);
+                showJoyInfoBox('Estúdio Fechado aos Domingos', msg, 'warning');
                 return;
             }
             const bookedTimes = getBookedTimesForDate(rawDate);
             if (bookedTimes.includes(selectedTime)) {
                 renderTimeSlots();
-                showBookingError(`O horário das ${selectedTime} acabou de ser bloqueado para este dia. Selecione outro horário.`);
+                const msg = `O horário das ${selectedTime} acabou de ser bloqueado para este dia. Selecione outro horário.`;
+                showBookingError(msg);
+                showJoyInfoBox('Horário Ocupado', msg, 'warning');
                 return;
             }
 
@@ -2108,6 +2198,13 @@
             // Alterna visualização no modal
             document.getElementById('booking-form').classList.add('hidden');
             document.getElementById('booking-confirmation').classList.remove('hidden');
+
+            showJoyInfoBox(
+                'Agendamento Concluído! ✨',
+                `${serviceObj.name} marcado para ${formattedDate} às ${selectedTime}. Código: ${cancelCode}.`,
+                'success',
+                6000
+            );
         }
 
         function resetBookingModal() {
@@ -2498,10 +2595,17 @@
         function logoutClient() {
             const current = getCurrentClient();
             const admEmail = isAdminUser(current) ? current.email : null;
+            const firstName = current?.name ? current.name.trim().split(/\s+/)[0] : '';
             setCurrentClient(null, false);
             if (admEmail) {
                 syncAdminPresenceHeartbeat(admEmail);
             }
+            showJoyInfoBox(
+                'Sessão Encerrada',
+                firstName ? `Até logo, ${firstName}! Você saiu da sua conta.` : 'Você saiu da sua conta com segurança.',
+                'info',
+                3500
+            );
             openAuthModal('login');
         }
 
@@ -2615,6 +2719,12 @@
                 window.sessionStorage.setItem(JOY_GUEST_DISMISSED_KEY, '1');
             } catch (e) {}
             closeAuthModal();
+            showJoyInfoBox(
+                'Modo Visitante',
+                'Você pode explorar o estúdio livremente e fazer login ou registro quando desejar.',
+                'info',
+                3500
+            );
         }
 
         function handleRegisterSubmit(event) {
@@ -2627,7 +2737,9 @@
 
             const phoneDigits = onlyDigits(phone);
             if (name.length < 2 || phoneDigits.length < 10) {
-                setAuthFeedback('Preencha seu nome completo e um número de WhatsApp válido.', false);
+                const msg = 'Preencha seu nome completo e um número de WhatsApp válido.';
+                setAuthFeedback(msg, false);
+                showJoyInfoBox('Cadastro Incompleto', msg, 'warning');
                 return;
             }
 
@@ -2638,7 +2750,9 @@
             );
 
             if (alreadyExists) {
-                setAuthFeedback('Este WhatsApp ou e-mail já possui cadastro. Faça login na aba ao lado!', false);
+                const msg = 'Este WhatsApp ou e-mail já possui cadastro. Faça login na aba ao lado!';
+                setAuthFeedback(msg, false);
+                showJoyInfoBox('Conta Já Cadastrada', msg, 'warning');
                 switchAuthTab('login');
                 document.getElementById('login-identifier').value = phone || email;
                 return;
@@ -2658,6 +2772,12 @@
             setCurrentClient({ id: newUser.id, name: newUser.name, phone: newUser.phone, email: newUser.email }, rememberMe);
 
             setAuthFeedback(`Bem-vinda(o), ${newUser.name}! Cadastro realizado com sucesso.`, true);
+            showJoyInfoBox(
+                'Registro Realizado! 💖',
+                `Bem-vinda(o), ${newUser.name}! Sua conta foi criada e seus dados já estão prontos para agendar.`,
+                'success',
+                5000
+            );
             setTimeout(() => closeAuthModal(), 750);
         }
 
@@ -2872,6 +2992,7 @@
             await pullFromCloudNow();
             await syncAdminPresenceHeartbeat();
             renderAdminBookingsList();
+            showJoyInfoBox('Agenda Sincronizada', 'Os agendamentos foram atualizados diretamente com a nuvem.', 'info', 2800);
         }
 
         function setAdminFilterTab(tab) {
@@ -2977,9 +3098,18 @@
         }
 
         function adminForceCancelBooking(dateStr, time) {
-            if (!isAdminUser(getCurrentClient())) return;
+            if (!isAdminUser(getCurrentClient())) {
+                showJoyInfoBox('Acesso Negado', 'Apenas administradores podem remover agendamentos pelo painel.', 'error');
+                return;
+            }
             if (unlockTimeSlotForDate(dateStr, time)) {
                 renderAdminBookingsList();
+                showJoyInfoBox(
+                    'Agendamento Removido (Admin)',
+                    `O horário de ${formatDisplayDate(dateStr)} às ${time} foi cancelado e sincronizado na nuvem.`,
+                    'success',
+                    4800
+                );
             }
         }
 
@@ -3007,6 +3137,12 @@
                 }, rememberMe);
                 syncAdminPresenceHeartbeat();
                 setAuthFeedback(`Acesso Administrativo confirmado! Bem-vindo(a), ${foundAdmin.name}.`, true);
+                showJoyInfoBox(
+                    'Bem-vindo(a), Admin! 👑',
+                    `Acesso administrativo conectado como ${foundAdmin.name}.`,
+                    'success',
+                    4500
+                );
                 setTimeout(() => {
                     closeAuthModal();
                     openAdminPanelModal();
@@ -3024,12 +3160,20 @@
             });
 
             if (!found) {
-                setAuthFeedback('WhatsApp/e-mail ou senha incorretos. Confira seus dados ou faça seu registro.', false);
+                const msg = 'WhatsApp/e-mail ou senha incorretos. Confira seus dados ou faça seu registro.';
+                setAuthFeedback(msg, false);
+                showJoyInfoBox('Falha no Login', msg, 'error');
                 return;
             }
 
             setCurrentClient({ id: found.id, name: found.name, phone: found.phone, email: found.email }, rememberMe);
             setAuthFeedback(`Login confirmado! Que bom ter você de volta, ${found.name}.`, true);
+            showJoyInfoBox(
+                `Bem-vinda(o) de volta, ${found.name.split(/\s+/)[0]}! ✨`,
+                'Login realizado com sucesso. Seus dados foram preenchidos automaticamente.',
+                'success',
+                4500
+            );
             setTimeout(() => closeAuthModal(), 650);
         }
 
@@ -3151,12 +3295,10 @@
 
         let lastLocalMutationAt = 0;
 
-        function applyCloudSnapshot(snapshot) {
+        function applyCloudSnapshot(snapshot, isRemoteServerData = false) {
             if (!snapshot || typeof snapshot !== 'object') return;
             if (snapshot.bookedSlots && typeof snapshot.bookedSlots === 'object') {
-                const remoteUpdatedAt = snapshot.updatedAt ? Date.parse(snapshot.updatedAt) : 0;
-                const useRemoteAsTruth = remoteUpdatedAt > 0 && remoteUpdatedAt >= lastLocalMutationAt;
-                const mergedSlots = useRemoteAsTruth
+                const mergedSlots = isRemoteServerData
                     ? mergeBookedStores({}, snapshot.bookedSlots)
                     : mergeBookedStores(getBookedSlotsStore(), snapshot.bookedSlots);
                 memoryBookedSlotsStore = mergedSlots;
@@ -3180,12 +3322,16 @@
             }
             renderTimeSlots();
             updateHeaderAuthUI();
+            const adminModal = document.getElementById('admin-panel-modal');
+            if (adminModal && !adminModal.classList.contains('hidden')) {
+                renderAdminBookingsList();
+            }
         }
 
         async function pushToCloudNow() {
             const snapshot = buildFullSnapshot();
-            saveStateToIDB('bookedSlots', snapshot.bookedSlots);
-            saveStateToIDB('users', snapshot.users);
+            await saveStateToIDB('bookedSlots', snapshot.bookedSlots);
+            await saveStateToIDB('users', snapshot.users);
 
             const cfg = getCloudConfig();
             const endpoint = buildFirebaseEndpointUrl(cfg.url, cfg.apiKey);
@@ -3196,7 +3342,10 @@
             try {
                 const res = await fetch(endpoint, {
                     method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Cache-Control': 'no-cache'
+                    },
                     body: JSON.stringify(snapshot)
                 });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -3207,33 +3356,42 @@
         }
 
         async function pullFromCloudNow() {
+            const cfg = getCloudConfig();
+            const endpoint = buildFirebaseEndpointUrl(cfg.url, cfg.apiKey);
+
+            if (endpoint) {
+                try {
+                    const sep = endpoint.includes('?') ? '&' : '?';
+                    const res = await fetch(`${endpoint}${sep}_t=${Date.now()}`, {
+                        method: 'GET',
+                        cache: 'no-store'
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json();
+                    const payload = data && data.record ? data.record : data;
+                    if (payload && typeof payload === 'object') {
+                        const normalizedPayload = {
+                            ...payload,
+                            bookedSlots: (payload.bookedSlots && typeof payload.bookedSlots === 'object') ? payload.bookedSlots : {}
+                        };
+                        applyCloudSnapshot(normalizedPayload, true);
+                        return;
+                    } else {
+                        const localSnap = buildFullSnapshot();
+                        if (Object.keys(localSnap.bookedSlots).length > 0 || localSnap.users.length > 0) {
+                            await pushToCloudNow();
+                        }
+                        return;
+                    }
+                } catch (err) {
+                    // Mantém fallback local em caso de falha temporária de rede
+                }
+            }
+
             const idbSlots = await loadStateFromIDB('bookedSlots');
             const idbUsers = await loadStateFromIDB('users');
             if (idbSlots || idbUsers) {
-                applyCloudSnapshot({ bookedSlots: idbSlots || {}, users: idbUsers || [] });
-            }
-
-            const cfg = getCloudConfig();
-            const endpoint = buildFirebaseEndpointUrl(cfg.url, cfg.apiKey);
-            if (!endpoint) {
-                return;
-            }
-
-            try {
-                const res = await fetch(endpoint, { method: 'GET' });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const data = await res.json();
-                const payload = data && data.record ? data.record : data;
-                if (payload && typeof payload === 'object') {
-                    applyCloudSnapshot(payload);
-                } else {
-                    const localSnap = buildFullSnapshot();
-                    if (Object.keys(localSnap.bookedSlots).length > 0 || localSnap.users.length > 0) {
-                        await pushToCloudNow();
-                    }
-                }
-            } catch (err) {
-                // Mantém dados locais em caso de falha temporária de rede
+                applyCloudSnapshot({ bookedSlots: idbSlots || {}, users: idbUsers || [] }, false);
             }
         }
 
@@ -3301,6 +3459,12 @@
         function cancelFromMyBookings(dateStr, time) {
             if (unlockTimeSlotForDate(dateStr, time)) {
                 openMyBookingsModal();
+                showJoyInfoBox(
+                    'Agendamento Cancelado',
+                    `Seu horário de ${formatDisplayDate(dateStr)} às ${time} foi cancelado e liberado na agenda.`,
+                    'success',
+                    5000
+                );
             }
         }
 
@@ -3368,5 +3532,27 @@
             syncAdminPresenceHeartbeat();
         });
     </script>
+    <!-- ==================== INFOBOX GLOBAL DE NOTIFICAÇÕES ==================== -->
+    <div id="joy-infobox-container" class="fixed top-20 right-4 sm:right-6 z-[9999] flex flex-col gap-2.5 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"></div>
+    <style>
+        @keyframes joyInfoIn {
+            from { opacity: 0; transform: translateX(24px) scale(0.96); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes joyInfoOut {
+            from { opacity: 1; transform: translateX(0) scale(1); }
+            to { opacity: 0; transform: translateX(24px) scale(0.96); }
+        }
+        @keyframes joyInfoProgress {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+        .joy-infobox-enter {
+            animation: joyInfoIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .joy-infobox-exit {
+            animation: joyInfoOut 0.22s ease-in forwards;
+        }
+    </style>
 </body>
 </html>
