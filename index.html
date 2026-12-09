@@ -186,11 +186,19 @@
             background: rgba(184, 59, 110, 0.35);
             border-radius: 9999px;
         }
-        /* Responsividade Universal (Celulares, Tablets e Desktops) */
+        /* Responsividade Universal (100% Mobile, Tablets e Desktops) */
         html, body {
+            width: 100%;
             max-width: 100%;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
+        }
+        @media (max-width: 639px) {
+            header#navbar { width: 100%; left: 0; right: 0; }
+            .fixed.inset-0 { align-items: flex-start; padding: 12px; padding-top: 16px; }
+            .fixed.inset-0 > div[class*="rounded-"] { max-height: calc(100dvh - 32px); overflow-y: auto; border-radius: 1.5rem !important; }
+            #bravos-toggle-btn { padding: 8px 12px !important; gap: 8px !important; }
+            #bravos-chat-window { width: calc(100vw - 24px) !important; max-height: 72dvh !important; }
         }
         @media (max-width: 380px) {
             #bravos-widget { left: 0.75rem !important; bottom: 0.75rem !important; }
@@ -233,26 +241,26 @@
 </head>
 <body class="paper-texture text-joy-dark dark:text-joy-nightText font-sans antialiased selection:bg-joy-200 selection:text-joy-600 dark:selection:bg-joy-nightAccent dark:selection:text-white transition-colors duration-300">
 
-    <!-- ==================== 1. CABEÇALHO FIXO ==================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-joy-50/90 dark:bg-joy-night/90 backdrop-blur-md border-b border-joy-200/60 dark:border-joy-nightBorder">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+    <!-- ==================== 1. CABEÇALHO 100% MOBILE & RESPONSIVO ==================== -->
+    <header id="navbar" class="sticky top-0 left-0 right-0 z-40 transition-all duration-300 bg-joy-50/95 dark:bg-joy-night/95 backdrop-blur-md border-b border-joy-200/60 dark:border-joy-nightBorder">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
                 
-                <!-- Logotipo Tipográfico Limpo com Borboleta da Marca -->
-                <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none">
-                    <div class="relative flex items-center justify-center w-9 h-9 rounded-full bg-joy-100 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-joy-500 dark:text-joy-300 transition-transform duration-300 group-hover:scale-105">
-                        <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 64 64" fill="currentColor">
+                <!-- Logotipo -->
+                <a href="#inicio" class="flex items-center gap-2 sm:gap-2.5 group focus:outline-none shrink-0">
+                    <div class="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-joy-100 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-joy-500 dark:text-joy-300 transition-transform duration-300 group-hover:scale-105">
+                        <svg width="18" height="18" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 64 64" fill="currentColor">
                             <path d="M31 32c-4-11-16-20-23-15-6 4-3 15 5 19-6 3-7 12-1 15 6 3 15-4 19-14 4 10 13 17 19 14 6-3 5-12-1-15 8-4 11-15 5-19-7-5-19 4-23 15z"/>
                         </svg>
                     </div>
                     <div class="flex flex-col">
-                        <span class="font-serif text-3xl font-semibold tracking-wider text-joy-500 dark:text-joy-300 leading-none">JOY</span>
-                        <span class="text-[9px] uppercase tracking-[0.26em] text-joy-600 dark:text-joy-nightMuted font-semibold mt-0.5">BEAUTY STUDIO</span>
+                        <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wider text-joy-500 dark:text-joy-300 leading-none">JOY</span>
+                        <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.22em] sm:tracking-[0.26em] text-joy-600 dark:text-joy-nightMuted font-semibold mt-0.5">BEAUTY STUDIO</span>
                     </div>
                 </a>
 
                 <!-- Navegação Desktop -->
-                <nav class="hidden md:flex items-center space-x-8">
+                <nav class="hidden lg:flex items-center space-x-7">
                     <a href="#inicio" class="text-sm font-medium text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Início</a>
                     <a href="#sobre" class="text-sm font-medium text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Sobre Nós</a>
                     <a href="#servicos" class="text-sm font-medium text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Serviços</a>
@@ -260,16 +268,15 @@
                     <a href="#contato" class="text-sm font-medium text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 transition-colors">Contato</a>
                 </nav>
 
-                <!-- Botão Alternar Tema + Perfil Cliente + CTA Desktop & Menu Mobile -->
-                <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Controles Superiores (Ajustados para caber 100% no celular sem cortar) -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
                     <!-- Indicador Público de Administradores Online -->
-                    <div id="admin-online-badge" onclick="toggleAdminOnlinePopover()" title="Clique para ver detalhes dos administradores online" class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white/95 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder shadow-sm hover:border-joy-400 transition-colors relative">
+                    <div id="admin-online-badge" onclick="toggleAdminOnlinePopover()" title="Administradores online" class="cursor-pointer inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full bg-white/95 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder shadow-sm hover:border-joy-400 transition-colors relative shrink-0">
                         <span id="admin-online-dot" class="w-2 h-2 rounded-full bg-gray-400"></span>
                         <span class="text-[11px] font-semibold text-joy-dark dark:text-joy-nightText whitespace-nowrap">
-                            <span id="admin-online-count">0</span> <span class="hidden lg:inline">Adm</span> Online
+                            <span id="admin-online-count">0</span> <span class="hidden sm:inline">Online</span>
                         </span>
-                        <!-- Popover com nomes dos adms online -->
-                        <div id="admin-online-popover" onclick="event.stopPropagation()" class="hidden absolute right-0 top-full mt-2 w-64 rounded-2xl bg-white dark:bg-joy-nightCard border border-joy-200 dark:border-joy-nightBorder shadow-xl p-3.5 z-50 text-left">
+                        <div id="admin-online-popover" onclick="event.stopPropagation()" class="hidden fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-full sm:mt-2 sm:w-64 rounded-2xl bg-white dark:bg-joy-nightCard border border-joy-200 dark:border-joy-nightBorder shadow-xl p-3.5 z-50 text-left">
                             <div class="flex items-center justify-between border-b border-joy-100 dark:border-joy-nightBorder pb-2 mb-2">
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-joy-500 dark:text-joy-300">Administradores Online</span>
                                 <span id="admin-online-popover-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-joy-100 dark:bg-joy-nightElevated text-joy-600 dark:text-joy-300">0</span>
@@ -280,15 +287,34 @@
                         </div>
                     </div>
 
-                    <!-- Badge/Botão Área do Cliente & Admin -->
-                    <div id="header-auth-area" class="flex items-center gap-1.5">
+                    <!-- Switch Modo Claro / Escuro (Sempre visível no celular!) -->
+                    <button 
+                        type="button"
+                        onclick="toggleTheme()" 
+                        aria-label="Alternar entre modo claro e escuro"
+                        title="Alternar tema claro/escuro"
+                        class="relative inline-flex items-center w-12 sm:w-14 h-7 sm:h-8 rounded-full p-1 bg-joy-100 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-joy-500/40 shrink-0"
+                    >
+                        <span class="sr-only">Alternar tema</span>
+                        <span class="w-full flex justify-between items-center px-0.5 sm:px-1 text-[10px] sm:text-[11px]">
+                            <i class="fa-solid fa-sun text-joy-500 transition-opacity duration-300 opacity-100 dark:opacity-40"></i>
+                            <i class="fa-solid fa-moon text-joy-300 transition-opacity duration-300 opacity-40 dark:opacity-100"></i>
+                        </span>
+                        <span class="theme-thumb absolute left-0.5 sm:left-1 top-0.5 sm:top-1 w-5.5 h-5.5 sm:w-6 sm:h-6 rounded-full bg-white dark:bg-joy-nightAccent shadow-sm flex items-center justify-center transition-transform duration-300 translate-x-0 dark:translate-x-5 sm:dark:translate-x-6">
+                            <i class="fa-solid fa-sun text-[10px] sm:text-[11px] text-joy-500 dark:hidden"></i>
+                            <i class="fa-solid fa-moon text-[10px] sm:text-[11px] text-white hidden dark:inline"></i>
+                        </span>
+                    </button>
+
+                    <!-- Área do Cliente & Admin (Desktop / Tablet) -->
+                    <div id="header-auth-area" class="hidden sm:flex items-center gap-1.5">
                         <button type="button" id="header-login-btn" onclick="openAuthModal('login')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white dark:bg-joy-nightElevated hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-600 dark:text-joy-300 border border-joy-200 dark:border-joy-nightBorder text-xs font-semibold shadow-sm transition-colors">
                             <i class="fa-regular fa-user"></i>
-                            <span class="hidden sm:inline">Entrar</span>
+                            <span>Entrar</span>
                         </button>
                         <div id="header-user-pill" class="hidden items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-joy-100/90 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder">
                             <span class="w-2 h-2 rounded-full bg-green-500"></span>
-                            <button type="button" onclick="openMyBookingsModal()" title="Ver meus agendamentos" class="text-xs font-semibold text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 max-w-[90px] sm:max-w-[125px] truncate">
+                            <button type="button" onclick="openMyBookingsModal()" title="Ver meus agendamentos" class="text-xs font-semibold text-joy-dark dark:text-joy-nightText hover:text-joy-500 dark:hover:text-joy-300 max-w-[120px] truncate">
                                 <span id="header-user-name">Cliente</span>
                             </button>
                             <button type="button" id="header-admin-panel-btn" onclick="openAdminPanelModal()" title="Painel Administrativo" class="hidden px-2.5 py-1 rounded-full bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent text-white text-[10px] font-bold tracking-wide transition-colors items-center gap-1">
@@ -303,62 +329,87 @@
                             </button>
                         </div>
                     </div>
-                    <!-- Switch Elegante Modo Claro / Escuro -->
-                    <button 
-                        onclick="toggleTheme()" 
-                        aria-label="Alternar entre modo claro e escuro"
-                        title="Alternar tema claro/escuro"
-                        class="relative inline-flex items-center w-14 h-8 rounded-full p-1 bg-joy-100 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-joy-500/40"
-                    >
-                        <span class="sr-only">Alternar tema</span>
-                        <!-- Ícones de fundo -->
-                        <span class="w-full flex justify-between items-center px-1 text-[11px]">
-                            <i class="fa-solid fa-sun text-joy-500 transition-opacity duration-300 opacity-100 dark:opacity-40"></i>
-                            <i class="fa-solid fa-moon text-joy-300 transition-opacity duration-300 opacity-40 dark:opacity-100"></i>
-                        </span>
-                        <!-- Bolinha deslizante -->
-                        <span class="theme-thumb absolute left-1 top-1 w-6 h-6 rounded-full bg-white dark:bg-joy-nightAccent shadow-sm flex items-center justify-center transition-transform duration-300 translate-x-0 dark:translate-x-6">
-                            <i class="fa-solid fa-sun text-[11px] text-joy-500 dark:hidden"></i>
-                            <i class="fa-solid fa-moon text-[11px] text-white hidden dark:inline"></i>
-                        </span>
-                    </button>
 
-                    <button onclick="openBookingModal()" class="bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent dark:hover:bg-joy-500 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-soft dark:shadow-night hover:shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <!-- Botão Agendar -->
+                    <button type="button" onclick="openBookingModal()" class="bg-joy-500 hover:bg-joy-600 dark:bg-joy-nightAccent dark:hover:bg-joy-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-soft dark:shadow-night hover:shadow-lg transition-all flex items-center gap-1.5 shrink-0">
                         <i class="fa-regular fa-calendar-check"></i>
-                        <span>Agendar Agora</span>
+                        <span>Agendar<span class="hidden sm:inline"> Agora</span></span>
                     </button>
 
-                    <!-- Botão Hambúrguer Mobile -->
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-joy-dark dark:text-joy-nightText hover:bg-joy-200/50 dark:hover:bg-joy-nightElevated focus:outline-none transition-colors" aria-label="Abrir menu">
-                        <i class="fa-solid fa-bars text-xl"></i>
+                    <!-- Botão Hambúrguer Mobile / Tablet -->
+                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-joy-dark dark:text-joy-nightText hover:bg-joy-200/50 dark:hover:bg-joy-nightElevated focus:outline-none transition-colors shrink-0" aria-label="Abrir menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Menu Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-joy-50 dark:bg-joy-nightCard border-b border-joy-200 dark:border-joy-nightBorder px-4 pt-2 pb-6 space-y-2 shadow-lg transition-colors duration-300">
-            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated hover:text-joy-500 dark:hover:text-joy-300">Início</a>
-            <a href="#sobre" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated hover:text-joy-500 dark:hover:text-joy-300">Sobre Nós</a>
-            <a href="#servicos" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated hover:text-joy-500 dark:hover:text-joy-300">Serviços & Valores</a>
-            <a href="#galeria" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated hover:text-joy-500 dark:hover:text-joy-300">Galeria de Resultados</a>
-            <a href="#contato" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated hover:text-joy-500 dark:hover:text-joy-300">Localização & Horários</a>
+        <!-- Menu Mobile Dropdown Completo (Conta, Sair, Painel Admin, Agendamentos e Tema) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-joy-50 dark:bg-joy-nightCard border-b border-joy-200 dark:border-joy-nightBorder px-4 pt-3 pb-6 space-y-3 shadow-xl transition-colors duration-300 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+            <!-- Cartão de Conta / Login / Sair no Mobile -->
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-joy-nightElevated border border-joy-200/80 dark:border-joy-nightBorder shadow-sm">
+                <div id="mobile-auth-logged-out" class="flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-xs font-bold text-joy-dark dark:text-joy-nightText">Área do Cliente &amp; Admin</p>
+                        <p class="text-[11px] text-joy-muted dark:text-joy-nightMuted">Entre ou cadastre-se rapidamente</p>
+                    </div>
+                    <button type="button" onclick="toggleMobileMenu(); openAuthModal('login');" class="px-4 py-2 rounded-full bg-joy-500 dark:bg-joy-nightAccent text-white text-xs font-semibold shadow-sm">
+                        <i class="fa-regular fa-user mr-1"></i> Entrar
+                    </button>
+                </div>
+
+                <div id="mobile-auth-logged-in" class="hidden space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0"></span>
+                            <span id="mobile-user-name" class="text-xs font-bold text-joy-dark dark:text-joy-nightText truncate">Cliente</span>
+                        </div>
+                        <button type="button" onclick="toggleMobileMenu(); logoutClient();" class="px-3 py-1.5 rounded-full bg-red-500 hover:bg-red-600 text-white text-[11px] font-semibold shrink-0 flex items-center gap-1">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Sair da Conta</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="toggleMobileMenu(); openMyBookingsModal();" class="py-2 px-3 rounded-xl bg-joy-100 dark:bg-joy-nightCard text-joy-600 dark:text-joy-300 text-xs font-semibold flex items-center justify-center gap-1.5">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Meus Horários</span>
+                        </button>
+                        <button type="button" onclick="toggleMobileMenu(); openCancelModal();" class="py-2 px-3 rounded-xl bg-joy-100 dark:bg-joy-nightCard text-joy-600 dark:text-joy-300 text-xs font-semibold flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-calendar-xmark"></i>
+                            <span>Cancelar</span>
+                        </button>
+                        <button type="button" id="mobile-admin-panel-btn" onclick="toggleMobileMenu(); openAdminPanelModal();" class="hidden col-span-2 py-2.5 px-3 rounded-xl bg-joy-500 dark:bg-joy-nightAccent text-white text-xs font-bold items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Abrir Painel Administrativo</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Links de Navegação -->
+            <div class="space-y-1">
+                <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated">Início</a>
+                <a href="#sobre" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated">Sobre Nós</a>
+                <a href="#servicos" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated">Serviços &amp; Valores</a>
+                <a href="#galeria" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated">Galeria de Resultados</a>
+                <a href="#contato" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-joy-dark dark:text-joy-nightText hover:bg-joy-200/40 dark:hover:bg-joy-nightElevated">Localização &amp; Horários</a>
+            </div>
             
-            <!-- Controle de Tema no Menu Mobile -->
-            <div class="pt-2 mt-2 border-t border-joy-200/70 dark:border-joy-nightBorder px-4 flex items-center justify-between">
-                <span class="text-sm font-medium text-joy-muted dark:text-joy-nightMuted">Aparência do site</span>
-                <button onclick="toggleTheme()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-xs font-semibold text-joy-dark dark:text-joy-nightText shadow-sm transition-colors">
+            <!-- Controle de Tema / Brilho no Menu Mobile -->
+            <div class="pt-2 border-t border-joy-200/70 dark:border-joy-nightBorder px-2 flex items-center justify-between">
+                <span class="text-xs font-semibold text-joy-muted dark:text-joy-nightMuted">Aparência (Claro / Escuro)</span>
+                <button type="button" onclick="toggleTheme()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-xs font-semibold text-joy-dark dark:text-joy-nightText shadow-sm transition-colors">
                     <i class="fa-solid fa-moon text-joy-500 dark:hidden"></i>
                     <i class="fa-solid fa-sun text-joy-300 hidden dark:inline"></i>
-                    <span class="dark:hidden">Modo Escuro</span>
-                    <span class="hidden dark:inline">Modo Claro</span>
+                    <span class="dark:hidden">Ativar Modo Escuro</span>
+                    <span class="hidden dark:inline">Ativar Modo Claro</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- ==================== 2. SEÇÃO HERO ==================== -->
-    <section id="inicio" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-gradient-to-b from-joy-100 via-joy-50 to-white dark:from-joy-nightCard dark:via-joy-night dark:to-joy-nightCard transition-colors duration-300">
+    <section id="inicio" class="relative pt-10 pb-16 lg:pt-20 lg:pb-24 overflow-hidden bg-gradient-to-b from-joy-100 via-joy-50 to-white dark:from-joy-nightCard dark:via-joy-night dark:to-joy-nightCard transition-colors duration-300">
         <!-- Marca d'água sutil e sofisticada da Logo JoyStudio.jpg no fundo -->
         <div class="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
             <img 
@@ -2624,26 +2675,46 @@
             const loginBtn = document.getElementById('header-login-btn');
             const userPill = document.getElementById('header-user-pill');
             const userNameEl = document.getElementById('header-user-name');
-
             const adminBtn = document.getElementById('header-admin-panel-btn');
+
+            const mobOut = document.getElementById('mobile-auth-logged-out');
+            const mobIn = document.getElementById('mobile-auth-logged-in');
+            const mobName = document.getElementById('mobile-user-name');
+            const mobAdminBtn = document.getElementById('mobile-admin-panel-btn');
+
             if (client && client.name) {
+                const firstName = client.name.trim().split(/\s+/)[0];
+                const displayLabel = isAdminUser(client) ? `Adm: ${firstName}` : `Olá, ${firstName}`;
                 if (loginBtn) loginBtn.classList.add('hidden');
                 if (userPill) {
                     userPill.classList.remove('hidden');
                     userPill.classList.add('inline-flex');
                 }
                 if (userNameEl) {
-                    const firstName = client.name.trim().split(/\s+/)[0];
-                    userNameEl.textContent = isAdminUser(client) ? `Adm: ${firstName}` : `Olá, ${firstName}`;
+                    userNameEl.textContent = displayLabel;
                     userNameEl.title = client.name;
                 }
-                if (adminBtn) {
-                    if (isAdminUser(client)) {
+                if (mobOut) mobOut.classList.add('hidden');
+                if (mobIn) mobIn.classList.remove('hidden');
+                if (mobName) mobName.textContent = isAdminUser(client) ? `Adm: ${client.name}` : client.name;
+
+                if (isAdminUser(client)) {
+                    if (adminBtn) {
                         adminBtn.classList.remove('hidden');
                         adminBtn.classList.add('inline-flex');
-                    } else {
+                    }
+                    if (mobAdminBtn) {
+                        mobAdminBtn.classList.remove('hidden');
+                        mobAdminBtn.classList.add('flex');
+                    }
+                } else {
+                    if (adminBtn) {
                         adminBtn.classList.add('hidden');
                         adminBtn.classList.remove('inline-flex');
+                    }
+                    if (mobAdminBtn) {
+                        mobAdminBtn.classList.add('hidden');
+                        mobAdminBtn.classList.remove('flex');
                     }
                 }
             } else {
@@ -2655,6 +2726,12 @@
                 if (adminBtn) {
                     adminBtn.classList.add('hidden');
                     adminBtn.classList.remove('inline-flex');
+                }
+                if (mobOut) mobOut.classList.remove('hidden');
+                if (mobIn) mobIn.classList.add('hidden');
+                if (mobAdminBtn) {
+                    mobAdminBtn.classList.add('hidden');
+                    mobAdminBtn.classList.remove('flex');
                 }
             }
         }
