@@ -1680,16 +1680,16 @@
             document.getElementById('admin-cancel-reason-modal')?.classList.add('hidden');
             renderAdminBookingsList();
 
-            // Monta mensagem oficial para o WhatsApp do cliente com emojis padrão compatíveis
+            // Monta mensagem oficial para o WhatsApp do cliente usando escapes Unicode puros (100% ASCII no arquivo)
             const clientWaMessage =
-                `Olá, *${payload.clientName}*! 👋💕\n` +
-                `Informamos que o seu agendamento no *Joy Beauty Studio* foi *cancelado pela administração*.\n\n` +
-                `💅 *Serviço:* ${payload.serviceName}\n` +
-                `🗓️ *Dia:* ${payload.dateFormatted}\n` +
-                `🕒 *Horário:* ${payload.time}\n` +
-                (payload.cancelCode ? `🎟️ *Código:* ${payload.cancelCode}\n` : '') +
-                `📝 *Motivo:* ${payload.reason}\n\n` +
-                `Pedimos desculpas pelo transtorno! Se quiser remarcarmos um novo dia ou horário, é só nos avisar por aqui. 🌸✨`;
+                `Ol\u00e1, *${payload.clientName}*! \u{1F44B}\u{1F495}\n` +
+                `Informamos que o seu agendamento no *Joy Beauty Studio* foi *cancelado pela administra\u00e7\u00e3o*.\n\n` +
+                `\u{1F485} *Servi\u00e7o:* ${payload.serviceName}\n` +
+                `\u{1F5D3}\uFE0F *Dia:* ${payload.dateFormatted}\n` +
+                `\u{1F552} *Hor\u00e1rio:* ${payload.time}\n` +
+                (payload.cancelCode ? `\u{1F39F}\uFE0F *C\u00f3digo:* ${payload.cancelCode}\n` : '') +
+                `\u{1F4DD} *Motivo:* ${payload.reason}\n\n` +
+                `Pedimos desculpas pelo transtorno! Se quiser remarcarmos um novo dia ou hor\u00e1rio, \u00e9 s\u00f3 nos avisar por aqui. \u{1F338}\u2728`;
 
             let clientDigits = onlyDigits(payload.clientPhone);
             if (clientDigits && !clientDigits.startsWith('55') && (clientDigits.length === 10 || clientDigits.length === 11)) {
@@ -2518,14 +2518,14 @@
                 ${clientNotes ? `<div class="pt-1.5 border-t border-joy-200/70 dark:border-joy-nightBorder"><span class="text-joy-muted dark:text-joy-nightMuted block text-xs">Observações:</span> <span class="text-joy-dark dark:text-joy-nightText text-xs">${escapeHtml(clientNotes)}</span></div>` : ''}
             `;
 
-            // Monta link direto para WhatsApp do Estúdio (5541998091609) com emojis compatíveis
-            let message = `Olá, *Joy Beauty Studio*! 🌸✨ Gostaria de confirmar meu agendamento:\n\n` +
-                          `🙋‍♀️ *Nome:* ${clientName}\n` +
-                          `💅 *Serviço:* ${serviceObj.name} (${serviceObj.price})\n` +
-                          `🗓️ *Data:* ${formattedDate}\n` +
-                          `🕒 *Horário:* ${selectedTime}\n` +
-                          `🎟️ *Código de Cancelamento:* ${cancelCode}\n` +
-                          `📲 *Meu WhatsApp:* ${clientPhone}\n`;
+            // Monta link direto para WhatsApp do Estúdio (5541998091609) usando escapes Unicode puros
+            let message = `Ol\u00e1, *Joy Beauty Studio*! \u{1F338}\u2728 Gostaria de confirmar meu agendamento:\n\n` +
+                          `\u{1F64B}\u200D\u2640\uFE0F *Nome:* ${clientName}\n` +
+                          `\u{1F485} *Servi\u00e7o:* ${serviceObj.name} (${serviceObj.price})\n` +
+                          `\u{1F5D3}\uFE0F *Data:* ${formattedDate}\n` +
+                          `\u{1F552} *Hor\u00e1rio:* ${selectedTime}\n` +
+                          `\u{1F39F}\uFE0F *C\u00f3digo de Cancelamento:* ${cancelCode}\n` +
+                          `\u{1F4F2} *Meu WhatsApp:* ${clientPhone}\n`;
 
             if (clientNotes) {
                 message += `📝 *Observações:* ${clientNotes}\n`;
