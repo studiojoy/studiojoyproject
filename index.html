@@ -1680,16 +1680,16 @@
             document.getElementById('admin-cancel-reason-modal')?.classList.add('hidden');
             renderAdminBookingsList();
 
-            // Monta mensagem oficial para o WhatsApp do cliente com emojis simples de 1 codepoint (alta compatibilidade no WhatsApp)
+            // Monta mensagem oficial para o WhatsApp do cliente usando flechas ➡ para evitar bugs de emoji
             const clientWaMessage =
-                `Ol\u00e1, *${payload.clientName}*! \u{1F44B}\u{1F495}\n` +
+                `Ol\u00e1, *${payload.clientName}*!\n` +
                 `Informamos que o seu agendamento no *Joy Beauty Studio* foi *cancelado pela administra\u00e7\u00e3o*.\n\n` +
-                `\u{1F485} *Servi\u00e7o:* ${payload.serviceName}\n` +
-                `\u{1F4C5} *Dia:* ${payload.dateFormatted}\n` +
-                `\u{1F552} *Hor\u00e1rio:* ${payload.time}\n` +
-                (payload.cancelCode ? `\u{1F39F} *C\u00f3digo:* ${payload.cancelCode}\n` : '') +
-                `\u{1F4DD} *Motivo:* ${payload.reason}\n\n` +
-                `Pedimos desculpas pelo transtorno! Se quiser remarcarmos um novo dia ou hor\u00e1rio, \u00e9 s\u00f3 nos avisar por aqui. \u{1F338}\u2728`;
+                `\u27A1 *Servi\u00e7o:* ${payload.serviceName}\n` +
+                `\u27A1 *Dia:* ${payload.dateFormatted}\n` +
+                `\u27A1 *Hor\u00e1rio:* ${payload.time}\n` +
+                (payload.cancelCode ? `\u27A1 *C\u00f3digo:* ${payload.cancelCode}\n` : '') +
+                `\u27A1 *Motivo:* ${payload.reason}\n\n` +
+                `Pedimos desculpas pelo transtorno! Se quiser remarcarmos um novo dia ou hor\u00e1rio, \u00e9 s\u00f3 nos avisar por aqui.`;
 
             let clientDigits = onlyDigits(payload.clientPhone);
             if (clientDigits && !clientDigits.startsWith('55') && (clientDigits.length === 10 || clientDigits.length === 11)) {
@@ -2518,20 +2518,20 @@
                 ${clientNotes ? `<div class="pt-1.5 border-t border-joy-200/70 dark:border-joy-nightBorder"><span class="text-joy-muted dark:text-joy-nightMuted block text-xs">Observações:</span> <span class="text-joy-dark dark:text-joy-nightText text-xs">${escapeHtml(clientNotes)}</span></div>` : ''}
             `;
 
-            // Monta link direto para WhatsApp do Estúdio (5541998091609) com emojis simples de 1 codepoint
-            let message = `Ol\u00e1, *Joy Beauty Studio*! \u{1F338}\u2728 Gostaria de confirmar meu agendamento:\n\n` +
-                          `\u{1F64B} *Nome:* ${clientName}\n` +
-                          `\u{1F485} *Servi\u00e7o:* ${serviceObj.name} (${serviceObj.price})\n` +
-                          `\u{1F4C5} *Data:* ${formattedDate}\n` +
-                          `\u{1F552} *Hor\u00e1rio:* ${selectedTime}\n` +
-                          `\u{1F39F} *C\u00f3digo de Cancelamento:* ${cancelCode}\n` +
-                          `\u{1F4F2} *Meu WhatsApp:* ${clientPhone}\n`;
+            // Monta link direto para WhatsApp do Estúdio (5541998091609) usando flechas ➡ para evitar bugs de emoji
+            let message = `Ol\u00e1, *Joy Beauty Studio*! Gostaria de confirmar meu agendamento:\n\n` +
+                          `\u27A1 *Nome:* ${clientName}\n` +
+                          `\u27A1 *Servi\u00e7o:* ${serviceObj.name} (${serviceObj.price})\n` +
+                          `\u27A1 *Data:* ${formattedDate}\n` +
+                          `\u27A1 *Hor\u00e1rio:* ${selectedTime}\n` +
+                          `\u27A1 *C\u00f3digo de Cancelamento:* ${cancelCode}\n` +
+                          `\u27A1 *Meu WhatsApp:* ${clientPhone}\n`;
 
             if (clientNotes) {
-                message += `📝 *Observações:* ${clientNotes}\n`;
+                message += `\u27A1 *Observa\u00e7\u00f5es:* ${clientNotes}\n`;
             }
 
-            message += `\nAguardo a confirmação! 💕`;
+            message += `\nAguardo a confirma\u00e7\u00e3o!`;
 
             const whatsappUrl = `https://wa.me/${STUDIO_WHATSAPP}?text=${encodeURIComponent(message)}`;
             const waLinkEl = document.getElementById('whatsapp-confirm-link');
