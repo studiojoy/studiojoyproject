@@ -1401,6 +1401,60 @@
         </div>
     </div>
 
+
+    <!-- ==================== MODAL MOTIVO DO CANCELAMENTO (ADMIN -> WHATSAPP CLIENTE) ==================== -->
+    <div id="admin-cancel-reason-modal" class="fixed inset-0 z-50 hidden bg-joy-dark/80 dark:bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeAdminCancelReasonModal(event)">
+        <div class="bg-white dark:bg-joy-nightCard rounded-[2rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-joy-100 dark:border-joy-nightBorder relative my-8 transition-colors" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeAdminCancelReasonModal()" aria-label="Fechar janela de motivo do cancelamento" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-joy-50 dark:bg-joy-nightElevated hover:bg-joy-100 dark:hover:bg-joy-nightBorder text-joy-dark dark:text-joy-nightText flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-red-500 dark:text-red-300">
+                    <i class="fa-solid fa-comment-dots"></i> Cancelamento pela Administração
+                </span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-joy-dark dark:text-joy-nightText mt-1">Motivo do Cancelamento</h3>
+                <p class="text-xs text-joy-muted dark:text-joy-nightMuted mt-1">Escreva o motivo antes de cancelar. O horário será liberado e a mensagem será preparada para o WhatsApp do cliente.</p>
+            </div>
+
+            <div id="admin-cancel-target-summary" class="p-4 rounded-2xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200/80 dark:border-joy-nightBorder text-xs space-y-1.5 mb-4">
+                <!-- Preenchido dinamicamente -->
+            </div>
+
+            <form id="admin-cancel-reason-form" onsubmit="confirmAdminCancellationWithWhatsApp(event)" class="space-y-4">
+                <div>
+                    <label for="admin-cancel-reason-input" class="block text-xs font-semibold uppercase tracking-wider text-joy-dark dark:text-joy-nightText mb-1.5">Escreva o motivo do cancelamento</label>
+                    <textarea id="admin-cancel-reason-input" rows="3" required placeholder="Ex: Imprevisto na agenda do estúdio neste horário. Podemos reagendar para o mesmo dia às 16:30 ou amanhã!" class="w-full px-4 py-3 rounded-xl bg-joy-50 dark:bg-joy-nightElevated border border-joy-200 dark:border-joy-nightBorder text-sm text-joy-dark dark:text-joy-nightText placeholder:text-joy-muted/60 focus:outline-none focus:border-joy-500 dark:focus:border-joy-300 resize-none transition-colors"></textarea>
+
+                    <!-- Sugestões rápidas de motivo -->
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button type="button" onclick="applyQuickCancelReason('Imprevisto de saúde/agenda no estúdio. Entre em contato para remarcarmos sem custo!')" class="px-2.5 py-1 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-200 text-[11px] font-medium text-joy-600 dark:text-joy-300 transition-colors">
+                            Imprevisto na agenda
+                        </button>
+                        <button type="button" onclick="applyQuickCancelReason('Ajuste de horário necessário por atraso de atendimento anterior. Vamos encaixar você no melhor horário!')" class="px-2.5 py-1 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-200 text-[11px] font-medium text-joy-600 dark:text-joy-300 transition-colors">
+                            Ajuste por atendimento anterior
+                        </button>
+                        <button type="button" onclick="applyQuickCancelReason('Solicitação alinhada com a administração do Joy Beauty Studio.')" class="px-2.5 py-1 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-200 text-[11px] font-medium text-joy-600 dark:text-joy-300 transition-colors">
+                            Alinhado com a administração
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                    <button type="button" onclick="closeAdminCancelReasonModal()" class="flex-1 py-3 rounded-full bg-joy-100 dark:bg-joy-nightElevated hover:bg-joy-200 text-joy-dark dark:text-joy-nightText text-xs font-semibold transition-colors">
+                        Voltar
+                    </button>
+                    <button type="submit" class="flex-1 py-3.5 px-4 rounded-full bg-red-500 hover:bg-red-600 text-white font-semibold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Cancelar e Enviar no WhatsApp</span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="admin-cancel-reason-feedback" class="hidden mt-3 p-3 rounded-xl text-xs font-medium text-center"></div>
+        </div>
+    </div>
+
         <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
     <script>
         // Número de WhatsApp do Estúdio (Formato internacional sem símbolos)
@@ -1476,6 +1530,211 @@
 
             setTimeout(closeToast, duration);
         }
+
+        // ==================== PROTEÇÃO & PRIVACIDADE DE DADOS DO CLIENTE (LGPD + FRONTEND SHIELD) ====================
+        function maskPhoneDisplay(phone) {
+            const digits = onlyDigits(phone);
+            if (!digits) return 'Não informado';
+            if (digits.length >= 10) {
+                const ddd = digits.slice(0, 2);
+                const last4 = digits.slice(-4);
+                return `(${ddd}) *****-${last4}`;
+            }
+            return `****-${digits.slice(-2)}`;
+        }
+
+        function maskEmailDisplay(email) {
+            const clean = String(email || '').trim();
+            if (!clean || !clean.includes('@')) return '';
+            const [userPart, domainPart] = clean.split('@');
+            const prefix = userPart.slice(0, 2);
+            return `${prefix}***@${domainPart}`;
+        }
+
+        function maskNameForPublicView(fullName) {
+            const parts = String(fullName || '').trim().split(/\s+/).filter(Boolean);
+            if (parts.length === 0) return 'Cliente';
+            if (parts.length === 1) return parts[0];
+            return `${parts[0]} ${parts[parts.length - 1].charAt(0).toUpperCase()}.`;
+        }
+
+        function sanitizeClientRecord(user) {
+            if (!user || typeof user !== 'object') return null;
+            return {
+                id: String(user.id || ''),
+                name: String(user.name || '').trim(),
+                phone: String(user.phone || '').trim(),
+                email: String(user.email || '').trim().toLowerCase(),
+                role: user.role === 'admin' ? 'admin' : 'client',
+                createdAt: user.createdAt || new Date().toISOString()
+            };
+        }
+
+        function buildProtectedCloudSnapshot() {
+            const snap = buildFullSnapshot();
+            // Mantém bookedSlots íntegro para bloqueio de horários, cancelamento por código/nome e painel admin,
+            // mas remove senhas brutas (password) do snapshot remoto na nuvem!
+            const safeUsers = (Array.isArray(snap.users) ? snap.users : []).map(u => ({
+                id: u.id,
+                name: u.name,
+                phone: u.phone,
+                email: u.email,
+                role: u.role || 'client',
+                createdAt: u.createdAt
+            }));
+            return {
+                version: 2,
+                studio: 'Joy Beauty Studio',
+                privacyProtected: true,
+                updatedAt: new Date().toISOString(),
+                bookedSlots: snap.bookedSlots,
+                users: safeUsers
+            };
+        }
+
+        // Modal de Motivo do Cancelamento pelo Painel Administrativo + Envio para WhatsApp do Cliente
+        let pendingAdminCancelPayload = null;
+
+        function openAdminCancelReasonModal(dateStr, time) {
+            if (!isAdminUser(getCurrentClient())) {
+                showJoyInfoBox('Acesso Restrito', 'Apenas administradores podem cancelar com envio de motivo ao cliente.', 'error');
+                return;
+            }
+            const store = getBookedSlotsStore();
+            const entries = Array.isArray(store[dateStr]) ? store[dateStr] : [];
+            const booking = entries.find(item => item && typeof item === 'object' && item.time === time);
+
+            if (!booking) {
+                showJoyInfoBox('Agendamento Não Encontrado', 'Não foi possível localizar esse agendamento na agenda.', 'error');
+                return;
+            }
+
+            pendingAdminCancelPayload = {
+                dateStr,
+                dateFormatted: formatDisplayDate(dateStr),
+                time: booking.time,
+                clientName: booking.clientName || 'Cliente',
+                clientPhone: booking.clientPhone || '',
+                serviceName: booking.serviceName || 'Procedimento',
+                cancelCode: booking.cancelCode || ''
+            };
+
+            const modal = document.getElementById('admin-cancel-reason-modal');
+            const summaryEl = document.getElementById('admin-cancel-target-summary');
+            const reasonInput = document.getElementById('admin-cancel-reason-input');
+            const feedbackEl = document.getElementById('admin-cancel-reason-feedback');
+
+            if (summaryEl) {
+                summaryEl.innerHTML = `
+                    <div class="flex justify-between gap-2"><span class="text-joy-muted dark:text-joy-nightMuted">Cliente:</span><strong class="text-joy-dark dark:text-joy-nightText">${escapeHtml(pendingAdminCancelPayload.clientName)}</strong></div>
+                    <div class="flex justify-between gap-2"><span class="text-joy-muted dark:text-joy-nightMuted">Serviço:</span><strong class="text-joy-dark dark:text-joy-nightText text-right">${escapeHtml(pendingAdminCancelPayload.serviceName)}</strong></div>
+                    <div class="flex justify-between gap-2"><span class="text-joy-muted dark:text-joy-nightMuted">Dia &amp; Horário:</span><strong class="text-joy-500 dark:text-joy-300">${escapeHtml(pendingAdminCancelPayload.dateFormatted)} às ${escapeHtml(pendingAdminCancelPayload.time)}</strong></div>
+                    <div class="flex justify-between gap-2"><span class="text-joy-muted dark:text-joy-nightMuted">WhatsApp:</span><strong class="text-joy-dark dark:text-joy-nightText">${escapeHtml(pendingAdminCancelPayload.clientPhone || 'Não informado')}</strong></div>
+                `;
+            }
+            if (reasonInput) reasonInput.value = '';
+            if (feedbackEl) {
+                feedbackEl.classList.add('hidden');
+                feedbackEl.textContent = '';
+            }
+            if (modal) {
+                modal.classList.remove('hidden');
+                setTimeout(() => reasonInput && reasonInput.focus(), 60);
+            }
+        }
+
+        function closeAdminCancelReasonModal(event) {
+            if (!event || event.target.id === 'admin-cancel-reason-modal') {
+                document.getElementById('admin-cancel-reason-modal')?.classList.add('hidden');
+            }
+        }
+
+        function applyQuickCancelReason(presetText) {
+            const reasonInput = document.getElementById('admin-cancel-reason-input');
+            if (reasonInput) {
+                reasonInput.value = presetText;
+                reasonInput.focus();
+            }
+        }
+
+        function confirmAdminCancellationWithWhatsApp(event) {
+            event.preventDefault();
+            if (!pendingAdminCancelPayload) return;
+
+            const reasonInput = document.getElementById('admin-cancel-reason-input');
+            const reasonText = String(reasonInput?.value || '').trim();
+            if (!reasonText) {
+                showJoyInfoBox('Motivo Obrigatório', 'Escreva o motivo do cancelamento antes de confirmar.', 'warning');
+                reasonInput?.focus();
+                return;
+            }
+
+            const payload = { ...pendingAdminCancelPayload, reason: reasonText };
+            const removed = unlockTimeSlotForDate(payload.dateStr, payload.time);
+            if (!removed) {
+                showJoyInfoBox('Erro ao Cancelar', 'Não foi possível liberar o horário. Tente atualizar a agenda.', 'error');
+                return;
+            }
+
+            pendingAdminCancelPayload = null;
+            document.getElementById('admin-cancel-reason-modal')?.classList.add('hidden');
+            renderAdminBookingsList();
+
+            // Monta mensagem oficial para o WhatsApp do cliente
+            const clientWaMessage =
+                `Olá, *${payload.clientName}*! 💕\n` +
+                `Informamos que o seu agendamento no *Joy Beauty Studio* foi *cancelado pela administração*.\n\n` +
+                `💅 *Serviço:* ${payload.serviceName}\n` +
+                `📅 *Dia:* ${payload.dateFormatted}\n` +
+                `⏰ *Horário:* ${payload.time}\n` +
+                (payload.cancelCode ? `🔑 *Código:* ${payload.cancelCode}\n` : '') +
+                `📌 *Motivo:* ${payload.reason}\n\n` +
+                `Pedimos desculpas pelo transtorno! Se quiser remarcarmos um novo dia ou horário, é só nos avisar por aqui. ✨`;
+
+            let clientDigits = onlyDigits(payload.clientPhone);
+            if (clientDigits && !clientDigits.startsWith('55') && (clientDigits.length === 10 || clientDigits.length === 11)) {
+                clientDigits = '55' + clientDigits;
+            }
+
+            const whatsappClientUrl = clientDigits
+                ? `https://wa.me/${clientDigits}?text=${encodeURIComponent(clientWaMessage)}`
+                : `https://wa.me/?text=${encodeURIComponent(clientWaMessage)}`;
+
+            // Abre o WhatsApp em nova aba/janela e exibe botão direto de apoio caso o navegador bloqueie pop-up
+            const openedWin = window.open(whatsappClientUrl, '_blank', 'noopener,noreferrer');
+
+            showJoyInfoBox(
+                'Cancelado & WhatsApp Preparado',
+                `Atendimento de ${payload.clientName} (${payload.dateFormatted} às ${payload.time}) cancelado com motivo registrado.`,
+                'success',
+                6000
+            );
+
+            // Exibe banner de confirmação no painel admin com link direto para o WhatsApp do cliente
+            const listEl = document.getElementById('admin-bookings-list');
+            if (listEl) {
+                const notice = document.createElement('div');
+                notice.className = 'p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700/80 text-xs space-y-2 mb-2';
+                notice.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <p class="font-bold text-emerald-800 dark:text-emerald-200">✅ Cancelamento concluído — Notificação pronta para ${escapeHtml(payload.clientName)}</p>
+                            <p class="text-emerald-700 dark:text-emerald-300 mt-0.5">Dia <strong>${escapeHtml(payload.dateFormatted)}</strong> às <strong>${escapeHtml(payload.time)}</strong> • Motivo: <em>${escapeHtml(payload.reason)}</em></p>
+                        </div>
+                        <button type="button" onclick="this.closest('div.rounded-2xl').remove()" class="text-emerald-700 dark:text-emerald-300 text-xs px-1.5"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <a href="${whatsappClientUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-xs shadow-sm transition-colors">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>${openedWin ? 'Abrir WhatsApp do Cliente Novamente' : 'Enviar no WhatsApp do Cliente'}</span>
+                        </a>
+                        <span class="text-[11px] text-emerald-700 dark:text-emerald-300">${clientDigits ? 'Destino: +' + escapeHtml(clientDigits) : 'Escolha o contato no WhatsApp'}</span>
+                    </div>
+                `;
+                listEl.prepend(notice);
+            }
+        }
+
 
         function toggleTheme() {
             const htmlEl = document.documentElement;
@@ -3200,7 +3459,7 @@
                             📅 <strong>${escapeHtml(formatDisplayDate(b.dateStr))}</strong> às <strong>${escapeHtml(b.time)}</strong> • 📱 ${escapeHtml(b.clientPhone || 'Não informado')}
                         </p>
                     </div>
-                    <button type="button" onclick="adminForceCancelBooking('${escapeHtml(b.dateStr)}', '${escapeHtml(b.time)}')" class="px-3.5 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-semibold shadow-sm transition-colors shrink-0 flex items-center justify-center gap-1.5">
+                    <button type="button" onclick="openAdminCancelReasonModal('${escapeHtml(b.dateStr)}', '${escapeHtml(b.time)}')" class="px-3.5 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-semibold shadow-sm transition-colors shrink-0 flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-trash-can"></i>
                         <span>Cancelar / Remover</span>
                     </button>
@@ -3440,7 +3699,7 @@
         }
 
         async function pushToCloudNow() {
-            const snapshot = buildFullSnapshot();
+            const snapshot = buildProtectedCloudSnapshot();
             await saveStateToIDB('bookedSlots', snapshot.bookedSlots);
             await saveStateToIDB('users', snapshot.users);
 
@@ -3525,21 +3784,23 @@
                 entries.forEach(item => {
                     if (!item || typeof item === 'string') return;
                     if (client) {
-                        const sameName = normalizeCompareText(item.clientName) === normalizeCompareText(client.name);
-                        const samePhone = onlyDigits(item.clientPhone) && onlyDigits(item.clientPhone) === onlyDigits(client.phone);
-                        if (sameName || samePhone) {
+                        if (isAdminUser(client)) {
                             userBookings.push({ dateStr, ...item });
+                        } else {
+                            const sameName = normalizeCompareText(item.clientName) === normalizeCompareText(client.name);
+                            const samePhone = onlyDigits(item.clientPhone) && onlyDigits(item.clientPhone) === onlyDigits(client.phone);
+                            if (sameName || samePhone) {
+                                userBookings.push({ dateStr, ...item });
+                            }
                         }
-                    } else {
-                        userBookings.push({ dateStr, ...item });
                     }
                 });
             });
 
             if (subEl) {
                 subEl.textContent = client
-                    ? `Agendamentos vinculados à conta de ${client.name}:`
-                    : 'Faça login para filtrar apenas os seus agendamentos ou cancele usando seu código.';
+                    ? `Agendamentos protegidos da conta de ${client.name}:`
+                    : 'Faça login ou registre-se para visualizar seus agendamentos com proteção de dados.';
             }
 
             if (userBookings.length === 0) {
@@ -3605,6 +3866,7 @@
                 closeMyBookingsModal();
                 closePolicyModal();
                 closeAdminPanelModal();
+                closeAdminCancelReasonModal();
                 const chatWin = document.getElementById('bravos-chat-window');
                 if (chatWin && !chatWin.classList.contains('hidden')) {
                     chatWin.classList.add('hidden');
